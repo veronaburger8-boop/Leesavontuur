@@ -1,0 +1,996 @@
+{
+ "af": [
+  {
+   "word": "kat",
+   "chunks": [
+    "k",
+    "a",
+    "t"
+   ],
+   "image": "cat.webp"
+  },
+  {
+   "word": "bal",
+   "chunks": [
+    "b",
+    "a",
+    "l"
+   ],
+   "image": "bal.webp"
+  },
+  {
+   "word": "bed",
+   "chunks": [
+    "b",
+    "e",
+    "d"
+   ],
+   "image": "bed.webp"
+  },
+  {
+   "word": "vis",
+   "chunks": [
+    "v",
+    "i",
+    "s"
+   ],
+   "image": "vis.webp"
+  },
+  {
+   "word": "son",
+   "chunks": [
+    "s",
+    "o",
+    "n"
+   ],
+   "image": "sun.webp"
+  },
+  {
+   "word": "bus",
+   "chunks": [
+    "b",
+    "u",
+    "s"
+   ],
+   "image": "bus.webp"
+  },
+  {
+   "word": "mes",
+   "chunks": [
+    "m",
+    "e",
+    "s"
+   ],
+   "image": "mes.webp"
+  },
+  {
+   "word": "bok",
+   "chunks": [
+    "b",
+    "o",
+    "k"
+   ],
+   "image": "bok.webp"
+  },
+  {
+   "word": "rok",
+   "chunks": [
+    "r",
+    "o",
+    "k"
+   ],
+   "image": "rok.webp"
+  },
+  {
+   "word": "vos",
+   "chunks": [
+    "v",
+    "o",
+    "s"
+   ],
+   "image": "fox.webp"
+  },
+  {
+   "word": "lam",
+   "chunks": [
+    "l",
+    "a",
+    "m"
+   ],
+   "image": "lam.webp"
+  },
+  {
+   "word": "hen",
+   "chunks": [
+    "h",
+    "e",
+    "n"
+   ],
+   "image": "hen.webp"
+  },
+  {
+   "word": "mus",
+   "chunks": [
+    "m",
+    "u",
+    "s"
+   ],
+   "image": "mus.webp"
+  },
+  {
+   "word": "rob",
+   "chunks": [
+    "r",
+    "o",
+    "b"
+   ],
+   "image": "rob.webp"
+  },
+  {
+   "word": "kok",
+   "chunks": [
+    "k",
+    "o",
+    "k"
+   ],
+   "image": "kok.webp"
+  },
+  {
+   "word": "sak",
+   "chunks": [
+    "s",
+    "a",
+    "k"
+   ],
+   "image": "bag.webp"
+  },
+  {
+   "word": "hek",
+   "chunks": [
+    "h",
+    "e",
+    "k"
+   ],
+   "image": "hek.webp"
+  },
+  {
+   "word": "dak",
+   "chunks": [
+    "d",
+    "a",
+    "k"
+   ],
+   "image": "dak.webp"
+  },
+  {
+   "word": "pot",
+   "chunks": [
+    "p",
+    "o",
+    "t"
+   ],
+   "image": "pot.webp"
+  },
+  {
+   "word": "kop",
+   "chunks": [
+    "k",
+    "o",
+    "p"
+   ],
+   "image": "kop.webp"
+  },
+  {
+   "word": "lip",
+   "chunks": [
+    "l",
+    "i",
+    "p"
+   ],
+   "image": "lip.webp"
+  },
+  {
+   "word": "tol",
+   "chunks": [
+    "t",
+    "o",
+    "l"
+   ],
+   "image": "tol.webp"
+  },
+  {
+   "word": "net",
+   "chunks": [
+    "n",
+    "e",
+    "t"
+   ],
+   "image": "net.webp"
+  },
+  {
+   "word": "mol",
+   "chunks": [
+    "m",
+    "o",
+    "l"
+   ],
+   "image": "mol.webp"
+  },
+  {
+   "word": "kar",
+   "chunks": [
+    "k",
+    "a",
+    "r"
+   ],
+   "image": "kar.webp"
+  },
+  {
+   "word": "pan",
+   "chunks": [
+    "p",
+    "a",
+    "n"
+   ],
+   "image": "pan.webp"
+  },
+  {
+   "word": "bek",
+   "chunks": [
+    "b",
+    "e",
+    "k"
+   ],
+   "image": "bek.webp"
+  },
+  {
+   "word": "nek",
+   "chunks": [
+    "n",
+    "e",
+    "k"
+   ],
+   "image": "nek.webp"
+  },
+  {
+   "word": "vul",
+   "chunks": [
+    "v",
+    "u",
+    "l"
+   ],
+   "image": "vul.webp"
+  },
+  {
+   "word": "sop",
+   "chunks": [
+    "s",
+    "o",
+    "p"
+   ],
+   "image": "sop.webp"
+  },
+  {
+   "word": "jas",
+   "chunks": [
+    "j",
+    "a",
+    "s"
+   ],
+   "image": "jas.webp"
+  },
+  {
+   "word": "pit",
+   "chunks": [
+    "p",
+    "i",
+    "t"
+   ],
+   "image": "pit.webp"
+  },
+  {
+   "word": "hok",
+   "chunks": [
+    "h",
+    "o",
+    "k"
+   ],
+   "image": "hok.webp"
+  },
+  {
+   "word": "mot",
+   "chunks": [
+    "m",
+    "o",
+    "t"
+   ],
+   "image": "mot.webp"
+  },
+  {
+   "word": "wol",
+   "chunks": [
+    "w",
+    "o",
+    "l"
+   ],
+   "image": "wol.webp"
+  },
+  {
+   "word": "bel",
+   "chunks": [
+    "b",
+    "e",
+    "l"
+   ],
+   "image": "bel.webp"
+  },
+  {
+   "word": "lap",
+   "chunks": [
+    "l",
+    "a",
+    "p"
+   ],
+   "image": "lap.webp"
+  },
+  {
+   "word": "ram",
+   "chunks": [
+    "r",
+    "a",
+    "m"
+   ],
+   "image": "ram.webp"
+  },
+  {
+   "word": "hut",
+   "chunks": [
+    "h",
+    "u",
+    "t"
+   ],
+   "image": "hut.webp"
+  },
+  {
+   "word": "gat",
+   "chunks": [
+    "g",
+    "a",
+    "t"
+   ],
+   "image": "gat.webp"
+  },
+  {
+   "word": "dam",
+   "chunks": [
+    "d",
+    "a",
+    "m"
+   ],
+   "image": "dam.webp"
+  },
+  {
+   "word": "bos",
+   "chunks": [
+    "b",
+    "o",
+    "s"
+   ],
+   "image": "bos.webp"
+  },
+  {
+   "word": "ses",
+   "chunks": [
+    "s",
+    "e",
+    "s"
+   ],
+   "image": "ses.webp"
+  },
+  {
+   "word": "kis",
+   "chunks": [
+    "k",
+    "i",
+    "s"
+   ],
+   "image": "kis.webp"
+  },
+  {
+   "word": "bak",
+   "chunks": [
+    "b",
+    "a",
+    "k"
+   ],
+   "image": "bak.webp"
+  },
+  {
+   "word": "vat",
+   "chunks": [
+    "v",
+    "a",
+    "t"
+   ],
+   "image": "vat.webp"
+  },
+  {
+   "word": "nes",
+   "chunks": [
+    "n",
+    "e",
+    "s"
+   ],
+   "image": "nes.webp"
+  },
+  {
+   "word": "pop",
+   "chunks": [
+    "p",
+    "o",
+    "p"
+   ],
+   "image": "pop.webp"
+  },
+  {
+   "word": "mat",
+   "chunks": [
+    "m",
+    "a",
+    "t"
+   ],
+   "image": "mat.webp"
+  },
+  {
+   "word": "tak",
+   "chunks": [
+    "t",
+    "a",
+    "k"
+   ],
+   "image": "tak.webp"
+  },
+  {
+   "word": "kas",
+   "chunks": [
+    "k",
+    "a",
+    "s"
+   ],
+   "image": "kas.webp"
+  },
+  {
+   "word": "tas",
+   "chunks": [
+    "t",
+    "a",
+    "s"
+   ],
+   "image": "tas.webp"
+  },
+  {
+   "word": "kam",
+   "chunks": [
+    "k",
+    "a",
+    "m"
+   ],
+   "image": "kam.webp"
+  },
+  {
+   "word": "mas",
+   "chunks": [
+    "m",
+    "a",
+    "s"
+   ],
+   "image": "mas.webp"
+  },
+  {
+   "word": "pet",
+   "chunks": [
+    "p",
+    "e",
+    "t"
+   ],
+   "image": "cap.webp"
+  },
+  {
+   "word": "pen",
+   "chunks": [
+    "p",
+    "e",
+    "n"
+   ],
+   "image": "pen.webp"
+  },
+  {
+   "word": "rot",
+   "chunks": [
+    "r",
+    "o",
+    "t"
+   ],
+   "image": "rat.webp"
+  }
+ ],
+ "en": [
+  {
+   "word": "cat",
+   "chunks": [
+    "c",
+    "a",
+    "t"
+   ],
+   "image": "cat.webp"
+  },
+  {
+   "word": "hat",
+   "chunks": [
+    "h",
+    "a",
+    "t"
+   ],
+   "image": "hat.webp"
+  },
+  {
+   "word": "bat",
+   "chunks": [
+    "b",
+    "a",
+    "t"
+   ],
+   "image": "bat.webp"
+  },
+  {
+   "word": "rat",
+   "chunks": [
+    "r",
+    "a",
+    "t"
+   ],
+   "image": "rat.webp"
+  },
+  {
+   "word": "dog",
+   "chunks": [
+    "d",
+    "o",
+    "g"
+   ],
+   "image": "dog.webp"
+  },
+  {
+   "word": "log",
+   "chunks": [
+    "l",
+    "o",
+    "g"
+   ],
+   "image": "log.webp"
+  },
+  {
+   "word": "pig",
+   "chunks": [
+    "p",
+    "i",
+    "g"
+   ],
+   "image": "pig.webp"
+  },
+  {
+   "word": "sun",
+   "chunks": [
+    "s",
+    "u",
+    "n"
+   ],
+   "image": "sun.webp"
+  },
+  {
+   "word": "bus",
+   "chunks": [
+    "b",
+    "u",
+    "s"
+   ],
+   "image": "bus.webp"
+  },
+  {
+   "word": "bed",
+   "chunks": [
+    "b",
+    "e",
+    "d"
+   ],
+   "image": "bed.webp"
+  },
+  {
+   "word": "hen",
+   "chunks": [
+    "h",
+    "e",
+    "n"
+   ],
+   "image": "hen.webp"
+  },
+  {
+   "word": "pen",
+   "chunks": [
+    "p",
+    "e",
+    "n"
+   ],
+   "image": "pen.webp"
+  },
+  {
+   "word": "bug",
+   "chunks": [
+    "b",
+    "u",
+    "g"
+   ],
+   "image": "bug.webp"
+  },
+  {
+   "word": "bag",
+   "chunks": [
+    "b",
+    "a",
+    "g"
+   ],
+   "image": "bag.webp"
+  },
+  {
+   "word": "cup",
+   "chunks": [
+    "c",
+    "u",
+    "p"
+   ],
+   "image": "cup.webp"
+  },
+  {
+   "word": "fox",
+   "chunks": [
+    "f",
+    "o",
+    "x"
+   ],
+   "image": "fox.webp"
+  },
+  {
+   "word": "jam",
+   "chunks": [
+    "j",
+    "a",
+    "m"
+   ],
+   "image": "jam.webp"
+  },
+  {
+   "word": "van",
+   "chunks": [
+    "v",
+    "a",
+    "n"
+   ],
+   "image": "van.webp"
+  },
+  {
+   "word": "can",
+   "chunks": [
+    "c",
+    "a",
+    "n"
+   ],
+   "image": "can.webp"
+  },
+  {
+   "word": "map",
+   "chunks": [
+    "m",
+    "a",
+    "p"
+   ],
+   "image": "map.webp"
+  },
+  {
+   "word": "mop",
+   "chunks": [
+    "m",
+    "o",
+    "p"
+   ],
+   "image": "mop.webp"
+  },
+  {
+   "word": "web",
+   "chunks": [
+    "w",
+    "e",
+    "b"
+   ],
+   "image": "web.webp"
+  },
+  {
+   "word": "jet",
+   "chunks": [
+    "j",
+    "e",
+    "t"
+   ],
+   "image": "jet.webp"
+  },
+  {
+   "word": "leg",
+   "chunks": [
+    "l",
+    "e",
+    "g"
+   ],
+   "image": "leg.webp"
+  },
+  {
+   "word": "wig",
+   "chunks": [
+    "w",
+    "i",
+    "g"
+   ],
+   "image": "wig.webp"
+  },
+  {
+   "word": "zip",
+   "chunks": [
+    "z",
+    "i",
+    "p"
+   ],
+   "image": "zip.webp"
+  },
+  {
+   "word": "bib",
+   "chunks": [
+    "b",
+    "i",
+    "b"
+   ],
+   "image": "bib.webp"
+  },
+  {
+   "word": "kit",
+   "chunks": [
+    "k",
+    "i",
+    "t"
+   ],
+   "image": "kit.webp"
+  },
+  {
+   "word": "mug",
+   "chunks": [
+    "m",
+    "u",
+    "g"
+   ],
+   "image": "mug.webp"
+  },
+  {
+   "word": "rug",
+   "chunks": [
+    "r",
+    "u",
+    "g"
+   ],
+   "image": "rug.webp"
+  },
+  {
+   "word": "nut",
+   "chunks": [
+    "n",
+    "u",
+    "t"
+   ],
+   "image": "nut.webp"
+  },
+  {
+   "word": "tub",
+   "chunks": [
+    "t",
+    "u",
+    "b"
+   ],
+   "image": "tub.webp"
+  },
+  {
+   "word": "fan",
+   "chunks": [
+    "f",
+    "a",
+    "n"
+   ],
+   "image": "fan.webp"
+  },
+  {
+   "word": "fin",
+   "chunks": [
+    "f",
+    "i",
+    "n"
+   ],
+   "image": "fin.webp"
+  },
+  {
+   "word": "bin",
+   "chunks": [
+    "b",
+    "i",
+    "n"
+   ],
+   "image": "bin.webp"
+  },
+  {
+   "word": "lid",
+   "chunks": [
+    "l",
+    "i",
+    "d"
+   ],
+   "image": "lid.webp"
+  },
+  {
+   "word": "cot",
+   "chunks": [
+    "c",
+    "o",
+    "t"
+   ],
+   "image": "cot.webp"
+  },
+  {
+   "word": "peg",
+   "chunks": [
+    "p",
+    "e",
+    "g"
+   ],
+   "image": "peg.webp"
+  },
+  {
+   "word": "ten",
+   "chunks": [
+    "t",
+    "e",
+    "n"
+   ],
+   "image": "ten.webp"
+  },
+  {
+   "word": "vet",
+   "chunks": [
+    "v",
+    "e",
+    "t"
+   ],
+   "image": "vet.webp"
+  },
+  {
+   "word": "box",
+   "chunks": [
+    "b",
+    "o",
+    "x"
+   ],
+   "image": "box.webp"
+  },
+  {
+   "word": "pin",
+   "chunks": [
+    "p",
+    "i",
+    "n"
+   ],
+   "image": "pin.webp"
+  },
+  {
+   "word": "tap",
+   "chunks": [
+    "t",
+    "a",
+    "p"
+   ],
+   "image": "tap.webp"
+  },
+  {
+   "word": "cap",
+   "chunks": [
+    "c",
+    "a",
+    "p"
+   ],
+   "image": "cap.webp"
+  },
+  {
+   "word": "pot",
+   "chunks": [
+    "p",
+    "o",
+    "t"
+   ],
+   "image": "pot.webp"
+  },
+  {
+   "word": "top",
+   "chunks": [
+    "t",
+    "o",
+    "p"
+   ],
+   "image": "tol.webp"
+  },
+  {
+   "word": "net",
+   "chunks": [
+    "n",
+    "e",
+    "t"
+   ],
+   "image": "net.webp"
+  },
+  {
+   "word": "lip",
+   "chunks": [
+    "l",
+    "i",
+    "p"
+   ],
+   "image": "lip.webp"
+  },
+  {
+   "word": "mat",
+   "chunks": [
+    "m",
+    "a",
+    "t"
+   ],
+   "image": "mat.webp"
+  },
+  {
+   "word": "hut",
+   "chunks": [
+    "h",
+    "u",
+    "t"
+   ],
+   "image": "hut.webp"
+  },
+  {
+   "word": "ram",
+   "chunks": [
+    "r",
+    "a",
+    "m"
+   ],
+   "image": "ram.webp"
+  },
+  {
+   "word": "six",
+   "chunks": [
+    "s",
+    "i",
+    "x"
+   ],
+   "image": "ses.webp"
+  },
+  {
+   "word": "pan",
+   "chunks": [
+    "p",
+    "a",
+    "n"
+   ],
+   "image": "pan.webp"
+  }
+ ]
+}

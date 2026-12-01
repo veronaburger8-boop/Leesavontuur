@@ -1,0 +1,112 @@
+{
+ "af": [
+  {
+   "tiles": [
+    "oo",
+    "b",
+    "m",
+    "t",
+    "r",
+    "s"
+   ],
+   "words": [
+    "boom",
+    "boot",
+    "roos",
+    "room",
+    "oor",
+    "oom",
+    "toor"
+   ]
+  },
+  {
+   "tiles": [
+    "ee",
+    "b",
+    "l",
+    "p",
+    "r",
+    "v"
+   ],
+   "words": [
+    "beer",
+    "leer",
+    "peer",
+    "veer"
+   ]
+  },
+  {
+   "tiles": [
+    "oe",
+    "b",
+    "d",
+    "k",
+    "t",
+    "v"
+   ],
+   "words": [
+    "koek",
+    "boek",
+    "doek",
+    "voet",
+    "boet",
+    "toe"
+   ]
+  }
+ ],
+ "en": [
+  {
+   "tiles": [
+    "ee",
+    "s",
+    "d",
+    "f",
+    "t",
+    "b"
+   ],
+   "words": [
+    "bee",
+    "see",
+    "feet",
+    "seed",
+    "beef",
+    "fee",
+    "deed"
+   ]
+  },
+  {
+   "tiles": [
+    "sh",
+    "i",
+    "f",
+    "d",
+    "p",
+    "s"
+   ],
+   "words": [
+    "fish",
+    "dish",
+    "ship",
+    "sip",
+    "dip"
+   ]
+  },
+  {
+   "tiles": [
+    "ck",
+    "o",
+    "d",
+    "l",
+    "r",
+    "s"
+   ],
+   "words": [
+    "dock",
+    "lock",
+    "rock",
+    "sock",
+    "rod"
+   ]
+  }
+ ]
+}

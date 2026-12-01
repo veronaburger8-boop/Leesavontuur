@@ -1,0 +1,1013 @@
+{
+ "af": {
+  "train": [
+   {
+    "w": "son",
+    "e": "[sun.webp]",
+    "s": [
+     "s",
+     "o",
+     "n"
+    ],
+    "q": "n",
+    "o": [
+     [
+      "bal",
+      "[bal.webp]"
+     ],
+     [
+      "vis",
+      "[vis.webp]"
+     ]
+    ]
+   },
+   {
+    "w": "kat",
+    "e": "[cat.webp]",
+    "s": [
+     "k",
+     "a",
+     "t"
+    ],
+    "q": "a",
+    "o": [
+     [
+      "sak",
+      "[bag.webp]"
+     ],
+     [
+      "bal",
+      "[bal.webp]"
+     ]
+    ]
+   },
+   {
+    "w": "vis",
+    "e": "[vis.webp]",
+    "s": [
+     "v",
+     "i",
+     "s"
+    ],
+    "q": "v",
+    "o": [
+     [
+      "bus",
+      "[bus.webp]"
+     ],
+     [
+      "mes",
+      "[mes.webp]"
+     ]
+    ]
+   },
+   {
+    "w": "bok",
+    "e": "[bok.webp]",
+    "s": [
+     "b",
+     "o",
+     "k"
+    ],
+    "q": "k",
+    "o": [
+     [
+      "rok",
+      "[rok.webp]"
+     ],
+     [
+      "vos",
+      "[fox.webp]"
+     ]
+    ]
+   }
+  ],
+  "pot": [
+   {
+    "s": [
+     "k",
+     "a",
+     "t"
+    ],
+    "o": [
+     [
+      "kat",
+      "[cat.webp]"
+     ],
+     [
+      "sak",
+      "[bag.webp]"
+     ],
+     [
+      "bal",
+      "[bal.webp]"
+     ]
+    ]
+   },
+   {
+    "s": [
+     "b",
+     "a",
+     "l"
+    ],
+    "o": [
+     [
+      "bal",
+      "[bal.webp]"
+     ],
+     [
+      "kat",
+      "[cat.webp]"
+     ],
+     [
+      "bed",
+      "[bed.webp]"
+     ]
+    ]
+   },
+   {
+    "s": [
+     "v",
+     "o",
+     "s"
+    ],
+    "o": [
+     [
+      "vos",
+      "[fox.webp]"
+     ],
+     [
+      "bok",
+      "[bok.webp]"
+     ],
+     [
+      "rok",
+      "[rok.webp]"
+     ]
+    ]
+   },
+   {
+    "s": [
+     "l",
+     "a",
+     "m"
+    ],
+    "o": [
+     [
+      "lam",
+      "[lam.webp]"
+     ],
+     [
+      "kat",
+      "[cat.webp]"
+     ],
+     [
+      "hen",
+      "[hen.webp]"
+     ]
+    ]
+   }
+  ],
+  "det": [
+   {
+    "t": "find",
+    "w": "kat",
+    "x": "k"
+   },
+   {
+    "t": "find",
+    "w": "bed",
+    "x": "d"
+   },
+   {
+    "t": "twice",
+    "w": "pop"
+   },
+   {
+    "t": "odd",
+    "items": [
+     "bal",
+     "bal",
+     "dal",
+     "bal"
+    ],
+    "x": 2
+   },
+   {
+    "t": "sight",
+    "items": [
+     "dit",
+     "die",
+     "dis",
+     "dik"
+    ],
+    "x": 1
+   }
+  ],
+  "puz": [
+   {
+    "e": "[vis.webp]",
+    "p": [
+     "v",
+     "i",
+     "s"
+    ]
+   },
+   {
+    "e": "[bok.webp]",
+    "p": [
+     "b",
+     "o",
+     "k"
+    ]
+   },
+   {
+    "e": "[mus.webp]",
+    "p": [
+     "m",
+     "u",
+     "s"
+    ],
+    "x": [
+     "n"
+    ]
+   },
+   {
+    "e": "[lam.webp]",
+    "p": [
+     "l",
+     "a",
+     "m"
+    ],
+    "x": [
+     "p"
+    ]
+   }
+  ],
+  "mon": [
+   {
+    "q": "Voer my alles wat met b begin!",
+    "it": [
+     [
+      "bal",
+      "[bal.webp]",
+      1
+     ],
+     [
+      "bok",
+      "[bok.webp]",
+      1
+     ],
+     [
+      "bed",
+      "[bed.webp]",
+      1
+     ],
+     [
+      "bus",
+      "[bus.webp]",
+      1
+     ],
+     [
+      "kat",
+      "[cat.webp]",
+      0
+     ],
+     [
+      "vis",
+      "[vis.webp]",
+      0
+     ]
+    ]
+   },
+   {
+    "q": "Voer my alles wat met s eindig!",
+    "it": [
+     [
+      "vis",
+      "[vis.webp]",
+      1
+     ],
+     [
+      "bus",
+      "[bus.webp]",
+      1
+     ],
+     [
+      "mes",
+      "[mes.webp]",
+      1
+     ],
+     [
+      "vos",
+      "[fox.webp]",
+      1
+     ],
+     [
+      "kat",
+      "[cat.webp]",
+      0
+     ],
+     [
+      "bok",
+      "[bok.webp]",
+      0
+     ]
+    ]
+   },
+   {
+    "q": "Voer my alles wat met bok rym!",
+    "it": [
+     [
+      "rok",
+      "[rok.webp]",
+      1
+     ],
+     [
+      "kok",
+      "[kok.webp]",
+      1
+     ],
+     [
+      "vis",
+      "[vis.webp]",
+      0
+     ],
+     [
+      "bal",
+      "[bal.webp]",
+      0
+     ],
+     [
+      "son",
+      "[sun.webp]",
+      0
+     ],
+     [
+      "hen",
+      "[hen.webp]",
+      0
+     ]
+    ]
+   },
+   {
+    "q": "Verander die m in mus na ’n b. Wat kry jy? Voer my dit!",
+    "it": [
+     [
+      "bus",
+      "[bus.webp]",
+      1
+     ],
+     [
+      "mus",
+      "[mus.webp]",
+      0
+     ],
+     [
+      "bok",
+      "[bok.webp]",
+      0
+     ]
+    ]
+   }
+  ],
+  "rdObj": [
+   [
+    "a",
+    "[cat.webp]",
+    "kat"
+   ],
+   [
+    "b",
+    "[bok.webp]",
+    "bok"
+   ],
+   [
+    "c",
+    "[bal.webp]",
+    "bal"
+   ]
+  ],
+  "rd": [
+   {
+    "tx": "Sit die kat op die bed.",
+    "need": {
+     "a": "bed"
+    }
+   },
+   {
+    "tx": "Sit die bok op die mat.",
+    "need": {
+     "b": "mat"
+    }
+   },
+   {
+    "tx": "Sit die bal in die sak.",
+    "need": {
+     "c": "bag"
+    }
+   },
+   {
+    "tx": "Sit die kat in die sak en die bok op die bed.",
+    "need": {
+     "a": "bag",
+     "b": "bed"
+    }
+   }
+  ],
+  "colours": [
+   [
+    "red",
+    "rooi",
+    "#D8402F"
+   ],
+   [
+    "blue",
+    "blou",
+    "#2F6FD8"
+   ],
+   [
+    "yellow",
+    "geel",
+    "#F4BE3A"
+   ],
+   [
+    "green",
+    "groen",
+    "#2E9B4F"
+   ]
+  ],
+  "sb": [
+   {
+    "pic": "[cat.webp]",
+    "s": "Die kat sit."
+   },
+   {
+    "pic": "👩👨",
+    "s": "Mamma en Pappa sit."
+   },
+   {
+    "pic": "[hen.webp][bed.webp]",
+    "s": "Die hen sit op die bed."
+   },
+   {
+    "pic": "[rob.webp]💧",
+    "s": "Die rob is nat.",
+    "x": "kat"
+   }
+  ],
+  "bee2": [
+   "m",
+   "s",
+   "a",
+   "k",
+   "t",
+   "e"
+  ],
+  "bee3": {
+   "w": "vos",
+   "e": "[fox.webp]",
+   "row": [
+    "s",
+    "v",
+    "a",
+    "o",
+    "e",
+    "k"
+   ]
+  },
+  "clock": {
+   "tiles": [
+    "a",
+    "s",
+    "k",
+    "t",
+    "m"
+   ],
+   "words": [
+    "as",
+    "kat",
+    "mat",
+    "sak",
+    "tak",
+    "kas",
+    "tas",
+    "mak",
+    "mas",
+    "kam",
+    "tam",
+    "sat"
+   ]
+  }
+ },
+ "en": {
+  "train": [
+   {
+    "w": "sun",
+    "e": "[sun.webp]",
+    "s": [
+     "s",
+     "u",
+     "n"
+    ],
+    "q": "n",
+    "o": [
+     [
+      "bus",
+      "[bus.webp]"
+     ],
+     [
+      "cat",
+      "[cat.webp]"
+     ]
+    ]
+   },
+   {
+    "w": "cat",
+    "e": "[cat.webp]",
+    "s": [
+     "c",
+     "a",
+     "t"
+    ],
+    "q": "a",
+    "o": [
+     [
+      "hat",
+      "[hat.webp]"
+     ],
+     [
+      "bat",
+      "[bat.webp]"
+     ]
+    ]
+   },
+   {
+    "w": "pig",
+    "e": "[pig.webp]",
+    "s": [
+     "p",
+     "i",
+     "g"
+    ],
+    "q": "g",
+    "o": [
+     [
+      "dog",
+      "[dog.webp]"
+     ],
+     [
+      "hen",
+      "[hen.webp]"
+     ]
+    ]
+   },
+   {
+    "w": "bug",
+    "e": "[bug.webp]",
+    "s": [
+     "b",
+     "u",
+     "g"
+    ],
+    "q": "u",
+    "o": [
+     [
+      "bus",
+      "[bus.webp]"
+     ],
+     [
+      "bag",
+      "[bag.webp]"
+     ]
+    ]
+   }
+  ],
+  "pot": [
+   {
+    "s": [
+     "c",
+     "a",
+     "t"
+    ],
+    "o": [
+     [
+      "cat",
+      "[cat.webp]"
+     ],
+     [
+      "bat",
+      "[bat.webp]"
+     ],
+     [
+      "hat",
+      "[hat.webp]"
+     ]
+    ]
+   },
+   {
+    "s": [
+     "d",
+     "o",
+     "g"
+    ],
+    "o": [
+     [
+      "dog",
+      "[dog.webp]"
+     ],
+     [
+      "log",
+      "[log.webp]"
+     ],
+     [
+      "pig",
+      "[pig.webp]"
+     ]
+    ]
+   },
+   {
+    "s": [
+     "h",
+     "e",
+     "n"
+    ],
+    "o": [
+     [
+      "hen",
+      "[hen.webp]"
+     ],
+     [
+      "pen",
+      "[pen.webp]"
+     ],
+     [
+      "bed",
+      "[bed.webp]"
+     ]
+    ]
+   },
+   {
+    "s": [
+     "b",
+     "u",
+     "s"
+    ],
+    "o": [
+     [
+      "bus",
+      "[bus.webp]"
+     ],
+     [
+      "bat",
+      "[bat.webp]"
+     ],
+     [
+      "sun",
+      "[sun.webp]"
+     ]
+    ]
+   }
+  ],
+  "det": [
+   {
+    "t": "find",
+    "w": "cat",
+    "x": "c"
+   },
+   {
+    "t": "find",
+    "w": "bad",
+    "x": "d"
+   },
+   {
+    "t": "twice",
+    "w": "dad"
+   },
+   {
+    "t": "odd",
+    "items": [
+     "dog",
+     "dog",
+     "bog",
+     "dog"
+    ],
+    "x": 2
+   },
+   {
+    "t": "sight",
+    "items": [
+     "then",
+     "the",
+     "he",
+     "she"
+    ],
+    "x": 1
+   }
+  ],
+  "puz": [
+   {
+    "e": "[sun.webp]",
+    "p": [
+     "s",
+     "u",
+     "n"
+    ]
+   },
+   {
+    "e": "[bug.webp]",
+    "p": [
+     "b",
+     "u",
+     "g"
+    ]
+   },
+   {
+    "e": "[hen.webp]",
+    "p": [
+     "h",
+     "e",
+     "n"
+    ],
+    "x": [
+     "m"
+    ]
+   },
+   {
+    "e": "[cup.webp]",
+    "p": [
+     "c",
+     "u",
+     "p"
+    ],
+    "x": [
+     "d"
+    ]
+   }
+  ],
+  "mon": [
+   {
+    "q": "Feed me everything that starts with b!",
+    "it": [
+     [
+      "ball",
+      "[bal.webp]",
+      1
+     ],
+     [
+      "bus",
+      "[bus.webp]",
+      1
+     ],
+     [
+      "bat",
+      "[bat.webp]",
+      1
+     ],
+     [
+      "bed",
+      "[bed.webp]",
+      1
+     ],
+     [
+      "cat",
+      "[cat.webp]",
+      0
+     ],
+     [
+      "sun",
+      "[sun.webp]",
+      0
+     ]
+    ]
+   },
+   {
+    "q": "Feed me everything that ends with g!",
+    "it": [
+     [
+      "dog",
+      "[dog.webp]",
+      1
+     ],
+     [
+      "pig",
+      "[pig.webp]",
+      1
+     ],
+     [
+      "bug",
+      "[bug.webp]",
+      1
+     ],
+     [
+      "cat",
+      "[cat.webp]",
+      0
+     ],
+     [
+      "bus",
+      "[bus.webp]",
+      0
+     ],
+     [
+      "hen",
+      "[hen.webp]",
+      0
+     ]
+    ]
+   },
+   {
+    "q": "Feed me everything that rhymes with cat!",
+    "it": [
+     [
+      "hat",
+      "[hat.webp]",
+      1
+     ],
+     [
+      "bat",
+      "[bat.webp]",
+      1
+     ],
+     [
+      "rat",
+      "[rat.webp]",
+      1
+     ],
+     [
+      "dog",
+      "[dog.webp]",
+      0
+     ],
+     [
+      "sun",
+      "[sun.webp]",
+      0
+     ],
+     [
+      "pig",
+      "[pig.webp]",
+      0
+     ]
+    ]
+   },
+   {
+    "q": "Change the c in cat to h. What do you get? Feed me that!",
+    "it": [
+     [
+      "hat",
+      "[hat.webp]",
+      1
+     ],
+     [
+      "cat",
+      "[cat.webp]",
+      0
+     ],
+     [
+      "bat",
+      "[bat.webp]",
+      0
+     ]
+    ]
+   }
+  ],
+  "rdObj": [
+   [
+    "a",
+    "[cat.webp]",
+    "cat"
+   ],
+   [
+    "b",
+    "[dog.webp]",
+    "dog"
+   ],
+   [
+    "c",
+    "[cup.webp]",
+    "cup"
+   ]
+  ],
+  "rd": [
+   {
+    "tx": "Put the cat on the bed.",
+    "need": {
+     "a": "bed"
+    }
+   },
+   {
+    "tx": "Put the dog on the mat.",
+    "need": {
+     "b": "mat"
+    }
+   },
+   {
+    "tx": "Put the cup in the bag.",
+    "need": {
+     "c": "bag"
+    }
+   },
+   {
+    "tx": "Put the cat in the bag and the dog on the bed.",
+    "need": {
+     "a": "bag",
+     "b": "bed"
+    }
+   }
+  ],
+  "colours": [
+   [
+    "red",
+    "red",
+    "#D8402F"
+   ],
+   [
+    "blue",
+    "blue",
+    "#2F6FD8"
+   ],
+   [
+    "yellow",
+    "yellow",
+    "#F4BE3A"
+   ],
+   [
+    "green",
+    "green",
+    "#2E9B4F"
+   ]
+  ],
+  "sb": [
+   {
+    "pic": "[cat.webp]",
+    "s": "The cat sat."
+   },
+   {
+    "pic": "👩👨",
+    "s": "Mom and Dad sit."
+   },
+   {
+    "pic": "[hen.webp][bed.webp]",
+    "s": "The hen sat on the bed."
+   },
+   {
+    "pic": "[fox.webp]📦",
+    "s": "The fox is in the box.",
+    "x": "cat"
+   }
+  ],
+  "bee2": [
+   "m",
+   "s",
+   "a",
+   "p",
+   "t",
+   "e"
+  ],
+  "bee3": {
+   "w": "dog",
+   "e": "[dog.webp]",
+   "row": [
+    "o",
+    "d",
+    "t",
+    "g",
+    "a",
+    "e"
+   ]
+  },
+  "clock": {
+   "tiles": [
+    "s",
+    "a",
+    "t",
+    "p",
+    "i",
+    "n"
+   ],
+   "words": [
+    "at",
+    "an",
+    "in",
+    "it",
+    "is",
+    "as",
+    "sat",
+    "pat",
+    "tap",
+    "pin",
+    "tin",
+    "sip",
+    "nap",
+    "pan",
+    "sit",
+    "nip",
+    "tan",
+    "pit",
+    "tip",
+    "pip"
+   ]
+  }
+ }
+}

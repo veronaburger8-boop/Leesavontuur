@@ -1,0 +1,1238 @@
+{
+ "af": [
+  {
+   "word": "maan",
+   "chunks": [
+    "m",
+    "aa",
+    "n"
+   ],
+   "image": "maan.webp"
+  },
+  {
+   "word": "kaas",
+   "chunks": [
+    "k",
+    "aa",
+    "s"
+   ],
+   "image": "kaas.webp"
+  },
+  {
+   "word": "saag",
+   "chunks": [
+    "s",
+    "aa",
+    "g"
+   ],
+   "image": "saag.webp"
+  },
+  {
+   "word": "vaas",
+   "chunks": [
+    "v",
+    "aa",
+    "s"
+   ],
+   "image": "vaas.webp"
+  },
+  {
+   "word": "haan",
+   "chunks": [
+    "h",
+    "aa",
+    "n"
+   ],
+   "image": "haan.webp"
+  },
+  {
+   "word": "beer",
+   "chunks": [
+    "b",
+    "ee",
+    "r"
+   ],
+   "image": "beer.webp"
+  },
+  {
+   "word": "veer",
+   "chunks": [
+    "v",
+    "ee",
+    "r"
+   ],
+   "image": "veer.webp"
+  },
+  {
+   "word": "leer",
+   "chunks": [
+    "l",
+    "ee",
+    "r"
+   ],
+   "image": "leer.webp"
+  },
+  {
+   "word": "peer",
+   "chunks": [
+    "p",
+    "ee",
+    "r"
+   ],
+   "image": "peer.webp"
+  },
+  {
+   "word": "boom",
+   "chunks": [
+    "b",
+    "oo",
+    "m"
+   ],
+   "image": "boom.webp"
+  },
+  {
+   "word": "boot",
+   "chunks": [
+    "b",
+    "oo",
+    "t"
+   ],
+   "image": "boot.webp"
+  },
+  {
+   "word": "oor",
+   "chunks": [
+    "oo",
+    "r"
+   ],
+   "image": "oor.webp"
+  },
+  {
+   "word": "poot",
+   "chunks": [
+    "p",
+    "oo",
+    "t"
+   ],
+   "image": "poot.webp"
+  },
+  {
+   "word": "roos",
+   "chunks": [
+    "r",
+    "oo",
+    "s"
+   ],
+   "image": "roos.webp"
+  },
+  {
+   "word": "kool",
+   "chunks": [
+    "k",
+    "oo",
+    "l"
+   ],
+   "image": "kool.webp"
+  },
+  {
+   "word": "muur",
+   "chunks": [
+    "m",
+    "uu",
+    "r"
+   ],
+   "image": "muur.webp"
+  },
+  {
+   "word": "vuur",
+   "chunks": [
+    "v",
+    "uu",
+    "r"
+   ],
+   "image": "vuur.webp"
+  },
+  {
+   "word": "koek",
+   "chunks": [
+    "k",
+    "oe",
+    "k"
+   ],
+   "image": "koek.webp"
+  },
+  {
+   "word": "boek",
+   "chunks": [
+    "b",
+    "oe",
+    "k"
+   ],
+   "image": "boek.webp"
+  },
+  {
+   "word": "voet",
+   "chunks": [
+    "v",
+    "oe",
+    "t"
+   ],
+   "image": "voet.webp"
+  },
+  {
+   "word": "hoed",
+   "chunks": [
+    "h",
+    "oe",
+    "d"
+   ],
+   "image": "hat.webp"
+  },
+  {
+   "word": "boer",
+   "chunks": [
+    "b",
+    "oe",
+    "r"
+   ],
+   "image": "boer.webp"
+  },
+  {
+   "word": "doek",
+   "chunks": [
+    "d",
+    "oe",
+    "k"
+   ],
+   "image": "doek.webp"
+  },
+  {
+   "word": "tou",
+   "chunks": [
+    "t",
+    "ou"
+   ],
+   "image": "tou.webp"
+  },
+  {
+   "word": "mou",
+   "chunks": [
+    "m",
+    "ou"
+   ],
+   "image": "mou.webp"
+  },
+  {
+   "word": "goud",
+   "chunks": [
+    "g",
+    "ou",
+    "d"
+   ],
+   "image": "goud.webp"
+  },
+  {
+   "word": "hout",
+   "chunks": [
+    "h",
+    "ou",
+    "t"
+   ],
+   "image": "hout.webp"
+  },
+  {
+   "word": "sout",
+   "chunks": [
+    "s",
+    "ou",
+    "t"
+   ],
+   "image": "sout.webp"
+  },
+  {
+   "word": "tier",
+   "chunks": [
+    "t",
+    "ie",
+    "r"
+   ],
+   "image": "tier.webp"
+  },
+  {
+   "word": "dier",
+   "chunks": [
+    "d",
+    "ie",
+    "r"
+   ],
+   "image": "dier.webp"
+  },
+  {
+   "word": "beet",
+   "chunks": [
+    "b",
+    "ee",
+    "t"
+   ],
+   "image": "beet.webp"
+  },
+  {
+   "word": "riet",
+   "chunks": [
+    "r",
+    "ie",
+    "t"
+   ],
+   "image": "riet.webp"
+  },
+  {
+   "word": "vier",
+   "chunks": [
+    "v",
+    "ie",
+    "r"
+   ],
+   "image": "vier.webp"
+  },
+  {
+   "word": "muis",
+   "chunks": [
+    "m",
+    "ui",
+    "s"
+   ],
+   "image": "muis.webp"
+  },
+  {
+   "word": "huis",
+   "chunks": [
+    "h",
+    "ui",
+    "s"
+   ],
+   "image": "huis.webp"
+  },
+  {
+   "word": "uil",
+   "chunks": [
+    "ui",
+    "l"
+   ],
+   "image": "uil.webp"
+  },
+  {
+   "word": "tuin",
+   "chunks": [
+    "t",
+    "ui",
+    "n"
+   ],
+   "image": "tuin.webp"
+  },
+  {
+   "word": "duim",
+   "chunks": [
+    "d",
+    "ui",
+    "m"
+   ],
+   "image": "duim.webp"
+  },
+  {
+   "word": "blom",
+   "chunks": [
+    "bl",
+    "o",
+    "m"
+   ],
+   "image": "blom.webp"
+  },
+  {
+   "word": "blik",
+   "chunks": [
+    "bl",
+    "i",
+    "k"
+   ],
+   "image": "blik.webp"
+  },
+  {
+   "word": "krap",
+   "chunks": [
+    "kr",
+    "a",
+    "p"
+   ],
+   "image": "krap.webp"
+  },
+  {
+   "word": "kruk",
+   "chunks": [
+    "kr",
+    "u",
+    "k"
+   ],
+   "image": "kruk.webp"
+  },
+  {
+   "word": "stok",
+   "chunks": [
+    "st",
+    "o",
+    "k"
+   ],
+   "image": "stok.webp"
+  },
+  {
+   "word": "ster",
+   "chunks": [
+    "st",
+    "e",
+    "r"
+   ],
+   "image": "ster.webp"
+  },
+  {
+   "word": "slak",
+   "chunks": [
+    "sl",
+    "a",
+    "k"
+   ],
+   "image": "slak.webp"
+  },
+  {
+   "word": "skip",
+   "chunks": [
+    "sk",
+    "i",
+    "p"
+   ],
+   "image": "skip.webp"
+  },
+  {
+   "word": "spin",
+   "chunks": [
+    "sp",
+    "i",
+    "n"
+   ],
+   "image": "spin.webp"
+  },
+  {
+   "word": "fles",
+   "chunks": [
+    "fl",
+    "e",
+    "s"
+   ],
+   "image": "fles.webp"
+  },
+  {
+   "word": "trap",
+   "chunks": [
+    "tr",
+    "a",
+    "p"
+   ],
+   "image": "trap.webp"
+  },
+  {
+   "word": "vlag",
+   "chunks": [
+    "vl",
+    "a",
+    "g"
+   ],
+   "image": "vlag.webp"
+  },
+  {
+   "word": "snor",
+   "chunks": [
+    "sn",
+    "o",
+    "r"
+   ],
+   "image": "snor.webp"
+  },
+  {
+   "word": "hond",
+   "chunks": [
+    "h",
+    "o",
+    "nd"
+   ],
+   "image": "dog.webp"
+  },
+  {
+   "word": "mond",
+   "chunks": [
+    "m",
+    "o",
+    "nd"
+   ],
+   "image": "mond.webp"
+  },
+  {
+   "word": "perd",
+   "chunks": [
+    "p",
+    "e",
+    "rd"
+   ],
+   "image": "perd.webp"
+  },
+  {
+   "word": "kers",
+   "chunks": [
+    "k",
+    "e",
+    "rs"
+   ],
+   "image": "kers.webp"
+  },
+  {
+   "word": "wolk",
+   "chunks": [
+    "w",
+    "o",
+    "lk"
+   ],
+   "image": "wolk.webp"
+  },
+  {
+   "word": "tent",
+   "chunks": [
+    "t",
+    "e",
+    "nt"
+   ],
+   "image": "tent.webp"
+  },
+  {
+   "word": "vurk",
+   "chunks": [
+    "v",
+    "u",
+    "rk"
+   ],
+   "image": "vurk.webp"
+  },
+  {
+   "word": "slaap",
+   "chunks": [
+    "sl",
+    "aa",
+    "p"
+   ],
+   "image": "slaap.webp"
+  },
+  {
+   "word": "skaap",
+   "chunks": [
+    "sk",
+    "aa",
+    "p"
+   ],
+   "image": "skaap.webp"
+  },
+  {
+   "word": "kraan",
+   "chunks": [
+    "kr",
+    "aa",
+    "n"
+   ],
+   "image": "tap.webp"
+  },
+  {
+   "word": "blaar",
+   "chunks": [
+    "bl",
+    "aa",
+    "r"
+   ],
+   "image": "blaar.webp"
+  },
+  {
+   "word": "swaan",
+   "chunks": [
+    "sw",
+    "aa",
+    "n"
+   ],
+   "image": "swaan.webp"
+  },
+  {
+   "word": "kroon",
+   "chunks": [
+    "kr",
+    "oo",
+    "n"
+   ],
+   "image": "kroon.webp"
+  },
+  {
+   "word": "brood",
+   "chunks": [
+    "br",
+    "oo",
+    "d"
+   ],
+   "image": "brood.webp"
+  },
+  {
+   "word": "stoel",
+   "chunks": [
+    "st",
+    "oe",
+    "l"
+   ],
+   "image": "stoel.webp"
+  },
+  {
+   "word": "skoen",
+   "chunks": [
+    "sk",
+    "oe",
+    "n"
+   ],
+   "image": "skoen.webp"
+  },
+  {
+   "word": "vlieg",
+   "chunks": [
+    "vl",
+    "ie",
+    "g"
+   ],
+   "image": "vlieg.webp"
+  },
+  {
+   "word": "fluit",
+   "chunks": [
+    "fl",
+    "ui",
+    "t"
+   ],
+   "image": "fluit.webp"
+  },
+  {
+   "word": "pruim",
+   "chunks": [
+    "pr",
+    "ui",
+    "m"
+   ],
+   "image": "pruim.webp"
+  },
+  {
+   "word": "baard",
+   "chunks": [
+    "b",
+    "aa",
+    "rd"
+   ],
+   "image": "baard.webp"
+  },
+  {
+   "word": "kaart",
+   "chunks": [
+    "k",
+    "aa",
+    "rt"
+   ],
+   "image": "map.webp"
+  },
+  {
+   "word": "oond",
+   "chunks": [
+    "oo",
+    "nd"
+   ],
+   "image": "oond.webp"
+  },
+  {
+   "word": "koord",
+   "chunks": [
+    "k",
+    "oo",
+    "rd"
+   ],
+   "image": "koord.webp"
+  },
+  {
+   "word": "swaard",
+   "chunks": [
+    "sw",
+    "aa",
+    "rd"
+   ],
+   "image": "swaard.webp"
+  }
+ ],
+ "en": [
+  {
+   "word": "ship",
+   "chunks": [
+    "sh",
+    "i",
+    "p"
+   ],
+   "image": "skip.webp"
+  },
+  {
+   "word": "fish",
+   "chunks": [
+    "f",
+    "i",
+    "sh"
+   ],
+   "image": "vis.webp"
+  },
+  {
+   "word": "shell",
+   "chunks": [
+    "sh",
+    "e",
+    "ll"
+   ],
+   "image": "shell.webp"
+  },
+  {
+   "word": "dish",
+   "chunks": [
+    "d",
+    "i",
+    "sh"
+   ],
+   "image": "dish.webp"
+  },
+  {
+   "word": "chin",
+   "chunks": [
+    "ch",
+    "i",
+    "n"
+   ],
+   "image": "chin.webp"
+  },
+  {
+   "word": "chick",
+   "chunks": [
+    "ch",
+    "i",
+    "ck"
+   ],
+   "image": "chick.webp"
+  },
+  {
+   "word": "chips",
+   "chunks": [
+    "ch",
+    "i",
+    "p",
+    "s"
+   ],
+   "image": "chips.webp"
+  },
+  {
+   "word": "bath",
+   "chunks": [
+    "b",
+    "a",
+    "th"
+   ],
+   "image": "bath.webp"
+  },
+  {
+   "word": "moth",
+   "chunks": [
+    "m",
+    "o",
+    "th"
+   ],
+   "image": "mot.webp"
+  },
+  {
+   "word": "duck",
+   "chunks": [
+    "d",
+    "u",
+    "ck"
+   ],
+   "image": "duck.webp"
+  },
+  {
+   "word": "sock",
+   "chunks": [
+    "s",
+    "o",
+    "ck"
+   ],
+   "image": "sock.webp"
+  },
+  {
+   "word": "rock",
+   "chunks": [
+    "r",
+    "o",
+    "ck"
+   ],
+   "image": "rock.webp"
+  },
+  {
+   "word": "lock",
+   "chunks": [
+    "l",
+    "o",
+    "ck"
+   ],
+   "image": "lock.webp"
+  },
+  {
+   "word": "ring",
+   "chunks": [
+    "r",
+    "i",
+    "ng"
+   ],
+   "image": "ring.webp"
+  },
+  {
+   "word": "king",
+   "chunks": [
+    "k",
+    "i",
+    "ng"
+   ],
+   "image": "king.webp"
+  },
+  {
+   "word": "wing",
+   "chunks": [
+    "w",
+    "i",
+    "ng"
+   ],
+   "image": "wing.webp"
+  },
+  {
+   "word": "bee",
+   "chunks": [
+    "b",
+    "ee"
+   ],
+   "image": "bee.webp"
+  },
+  {
+   "word": "feet",
+   "chunks": [
+    "f",
+    "ee",
+    "t"
+   ],
+   "image": "voet.webp"
+  },
+  {
+   "word": "seed",
+   "chunks": [
+    "s",
+    "ee",
+    "d"
+   ],
+   "image": "seed.webp"
+  },
+  {
+   "word": "tree",
+   "chunks": [
+    "tr",
+    "ee"
+   ],
+   "image": "boom.webp"
+  },
+  {
+   "word": "moon",
+   "chunks": [
+    "m",
+    "oo",
+    "n"
+   ],
+   "image": "maan.webp"
+  },
+  {
+   "word": "boot",
+   "chunks": [
+    "b",
+    "oo",
+    "t"
+   ],
+   "image": "boot_en.webp"
+  },
+  {
+   "word": "zoo",
+   "chunks": [
+    "z",
+    "oo"
+   ],
+   "image": "zoo.webp"
+  },
+  {
+   "word": "pool",
+   "chunks": [
+    "p",
+    "oo",
+    "l"
+   ],
+   "image": "pool.webp"
+  },
+  {
+   "word": "rain",
+   "chunks": [
+    "r",
+    "ai",
+    "n"
+   ],
+   "image": "rain.webp"
+  },
+  {
+   "word": "tail",
+   "chunks": [
+    "t",
+    "ai",
+    "l"
+   ],
+   "image": "staart.webp"
+  },
+  {
+   "word": "nail",
+   "chunks": [
+    "n",
+    "ai",
+    "l"
+   ],
+   "image": "nail.webp"
+  },
+  {
+   "word": "sail",
+   "chunks": [
+    "s",
+    "ai",
+    "l"
+   ],
+   "image": "sail.webp"
+  },
+  {
+   "word": "boat",
+   "chunks": [
+    "b",
+    "oa",
+    "t"
+   ],
+   "image": "boot.webp"
+  },
+  {
+   "word": "goat",
+   "chunks": [
+    "g",
+    "oa",
+    "t"
+   ],
+   "image": "bok.webp"
+  },
+  {
+   "word": "coat",
+   "chunks": [
+    "c",
+    "oa",
+    "t"
+   ],
+   "image": "jas.webp"
+  },
+  {
+   "word": "soap",
+   "chunks": [
+    "s",
+    "oa",
+    "p"
+   ],
+   "image": "soap.webp"
+  },
+  {
+   "word": "car",
+   "chunks": [
+    "c",
+    "ar"
+   ],
+   "image": "kar.webp"
+  },
+  {
+   "word": "jar",
+   "chunks": [
+    "j",
+    "ar"
+   ],
+   "image": "jar.webp"
+  },
+  {
+   "word": "farm",
+   "chunks": [
+    "f",
+    "ar",
+    "m"
+   ],
+   "image": "farm.webp"
+  },
+  {
+   "word": "fork",
+   "chunks": [
+    "f",
+    "or",
+    "k"
+   ],
+   "image": "vurk.webp"
+  },
+  {
+   "word": "horn",
+   "chunks": [
+    "h",
+    "or",
+    "n"
+   ],
+   "image": "horn.webp"
+  },
+  {
+   "word": "corn",
+   "chunks": [
+    "c",
+    "or",
+    "n"
+   ],
+   "image": "corn.webp"
+  },
+  {
+   "word": "frog",
+   "chunks": [
+    "fr",
+    "o",
+    "g"
+   ],
+   "image": "frog.webp"
+  },
+  {
+   "word": "crab",
+   "chunks": [
+    "cr",
+    "a",
+    "b"
+   ],
+   "image": "krap.webp"
+  },
+  {
+   "word": "flag",
+   "chunks": [
+    "fl",
+    "a",
+    "g"
+   ],
+   "image": "vlag.webp"
+  },
+  {
+   "word": "drum",
+   "chunks": [
+    "dr",
+    "u",
+    "m"
+   ],
+   "image": "drum.webp"
+  },
+  {
+   "word": "plug",
+   "chunks": [
+    "pl",
+    "u",
+    "g"
+   ],
+   "image": "plug.webp"
+  },
+  {
+   "word": "sled",
+   "chunks": [
+    "sl",
+    "e",
+    "d"
+   ],
+   "image": "sled.webp"
+  },
+  {
+   "word": "star",
+   "chunks": [
+    "st",
+    "ar"
+   ],
+   "image": "ster.webp"
+  },
+  {
+   "word": "spot",
+   "chunks": [
+    "sp",
+    "o",
+    "t"
+   ],
+   "image": "spot.webp"
+  },
+  {
+   "word": "swim",
+   "chunks": [
+    "sw",
+    "i",
+    "m"
+   ],
+   "image": "swim.webp"
+  },
+  {
+   "word": "tent",
+   "chunks": [
+    "t",
+    "e",
+    "nt"
+   ],
+   "image": "tent.webp"
+  },
+  {
+   "word": "hand",
+   "chunks": [
+    "h",
+    "a",
+    "nd"
+   ],
+   "image": "hand.webp"
+  },
+  {
+   "word": "lamp",
+   "chunks": [
+    "l",
+    "a",
+    "mp"
+   ],
+   "image": "lamp.webp"
+  },
+  {
+   "word": "nest",
+   "chunks": [
+    "n",
+    "e",
+    "st"
+   ],
+   "image": "nes.webp"
+  },
+  {
+   "word": "desk",
+   "chunks": [
+    "d",
+    "e",
+    "sk"
+   ],
+   "image": "desk.webp"
+  },
+  {
+   "word": "belt",
+   "chunks": [
+    "b",
+    "e",
+    "lt"
+   ],
+   "image": "belt.webp"
+  },
+  {
+   "word": "sheep",
+   "chunks": [
+    "sh",
+    "ee",
+    "p"
+   ],
+   "image": "skaap.webp"
+  },
+  {
+   "word": "train",
+   "chunks": [
+    "tr",
+    "ai",
+    "n"
+   ],
+   "image": "train.webp"
+  },
+  {
+   "word": "snail",
+   "chunks": [
+    "sn",
+    "ai",
+    "l"
+   ],
+   "image": "slak.webp"
+  },
+  {
+   "word": "spoon",
+   "chunks": [
+    "sp",
+    "oo",
+    "n"
+   ],
+   "image": "spoon.webp"
+  },
+  {
+   "word": "clock",
+   "chunks": [
+    "cl",
+    "o",
+    "ck"
+   ],
+   "image": "clock.webp"
+  },
+  {
+   "word": "brush",
+   "chunks": [
+    "br",
+    "u",
+    "sh"
+   ],
+   "image": "brush.webp"
+  },
+  {
+   "word": "shark",
+   "chunks": [
+    "sh",
+    "ar",
+    "k"
+   ],
+   "image": "shark.webp"
+  },
+  {
+   "word": "toast",
+   "chunks": [
+    "t",
+    "oa",
+    "st"
+   ],
+   "image": "toast.webp"
+  },
+  {
+   "word": "storm",
+   "chunks": [
+    "st",
+    "or",
+    "m"
+   ],
+   "image": "storm.webp"
+  },
+  {
+   "word": "sleep",
+   "chunks": [
+    "sl",
+    "ee",
+    "p"
+   ],
+   "image": "slaap.webp"
+  }
+ ]
+}

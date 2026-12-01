@@ -1,0 +1,277 @@
+{
+ "games": [
+  {
+   "id": "train",
+   "icon": "🚂",
+   "name": {
+    "af": "Klank-treintjie",
+    "en": "Sound Train"
+   },
+   "skill": {
+    "af": "Ouditiewe analise",
+    "en": "Auditory analysis"
+   }
+  },
+  {
+   "id": "pot",
+   "icon": "🧙",
+   "name": {
+    "af": "Towerpot",
+    "en": "Magic Pot"
+   },
+   "skill": {
+    "af": "Ouditiewe sintese",
+    "en": "Auditory synthesis"
+   }
+  },
+  {
+   "id": "det",
+   "icon": "🔍",
+   "name": {
+    "af": "Woordspeurder",
+    "en": "Word Detective"
+   },
+   "skill": {
+    "af": "Visuele analise",
+    "en": "Visual analysis"
+   }
+  },
+  {
+   "id": "puz",
+   "icon": "🧩",
+   "name": {
+    "af": "Legkaart-woorde",
+    "en": "Puzzle Words"
+   },
+   "skill": {
+    "af": "Visuele sintese",
+    "en": "Visual synthesis"
+   }
+  },
+  {
+   "id": "mon",
+   "icon": "👾",
+   "name": {
+    "af": "Klankmonster",
+    "en": "Sound Monster"
+   },
+   "skill": {
+    "af": "Foneembewustheid",
+    "en": "Phonemic awareness"
+   }
+  },
+  {
+   "id": "rd",
+   "icon": "📖",
+   "name": {
+    "af": "Doen wat jy lees",
+    "en": "Read and Do"
+   },
+   "skill": {
+    "af": "Leesbegrip",
+    "en": "Reading comprehension"
+   }
+  },
+  {
+   "id": "sb",
+   "icon": "🧱",
+   "name": {
+    "af": "Sinbouer",
+    "en": "Sentence Builder"
+   },
+   "skill": {
+    "af": "Sinsbou en prentjies",
+    "en": "Sentences and pictures"
+   }
+  },
+  {
+   "id": "bee",
+   "icon": "🐝",
+   "name": {
+    "af": "Volg die by",
+    "en": "Follow the Bee"
+   },
+   "skill": {
+    "af": "Visuele naspeuring",
+    "en": "Visual tracking"
+   }
+  },
+  {
+   "id": "clock",
+   "icon": "⏱️",
+   "name": {
+    "af": "Woordbouer teen die klok",
+    "en": "Beat the Clock"
+   },
+   "skill": {
+    "af": "Woordbou teen tyd",
+    "en": "Timed word building"
+   }
+  },
+  {
+   "id": "mol",
+   "icon": "🔨",
+   "name": {
+    "af": "Slaan die mol",
+    "en": "Whack-a-Mole"
+   },
+   "skill": {
+    "af": "Klankherkenning",
+    "en": "Sound recognition"
+   }
+  },
+  {
+   "id": "ws",
+   "icon": "🔎",
+   "name": {
+    "af": "Woordsoeker",
+    "en": "Word Search"
+   },
+   "skill": {
+    "af": "Visuele persepsie",
+    "en": "Visual perception"
+   }
+  },
+  {
+   "id": "mem",
+   "icon": "🃏",
+   "name": {
+    "af": "Geheue-kaarte",
+    "en": "Memory Match"
+   },
+   "skill": {
+    "af": "Woordherkenning",
+    "en": "Word recognition"
+   }
+  },
+  {
+   "id": "spy",
+   "icon": "👀",
+   "name": {
+    "af": "Ek sien…",
+    "en": "I Spy"
+   },
+   "skill": {
+    "af": "Visuele persepsie en klanke",
+    "en": "Visual perception and sounds"
+   }
+  },
+  {
+   "id": "gap",
+   "icon": "✏️",
+   "name": {
+    "af": "Vul die gaping",
+    "en": "Missing Word"
+   },
+   "skill": {
+    "af": "Leesbegrip",
+    "en": "Reading comprehension"
+   }
+  },
+  {
+   "id": "sight",
+   "icon": "🎈",
+   "name": {
+    "af": "Sigwoord-vanger",
+    "en": "Sight Word Catcher"
+   },
+   "skill": {
+    "af": "Sigwoorde",
+    "en": "Sight words"
+   }
+  },
+  {
+   "id": "bingo",
+   "icon": "🎯",
+   "name": {
+    "af": "Klankbingo",
+    "en": "Sound Bingo"
+   },
+   "skill": {
+    "af": "Klankherkenning",
+    "en": "Sound recognition"
+   }
+  },
+  {
+   "id": "rhyme",
+   "icon": "🔗",
+   "name": {
+    "af": "Rympaartjies",
+    "en": "Rhyme Pairs"
+   },
+   "skill": {
+    "af": "Rym",
+    "en": "Rhyme"
+   }
+  },
+  {
+   "id": "jumble",
+   "icon": "🔀",
+   "name": {
+    "af": "Deurmekaar woorde",
+    "en": "Jumbled Words"
+   },
+   "skill": {
+    "af": "Spelling",
+    "en": "Spelling"
+   }
+  },
+  {
+   "id": "story",
+   "icon": "📚",
+   "name": {
+    "af": "Storie-orde",
+    "en": "Story Order"
+   },
+   "skill": {
+    "af": "Volgorde en begrip",
+    "en": "Sequencing"
+   }
+  }
+ ],
+ "level2_games": [
+  "train",
+  "pot",
+  "det",
+  "puz",
+  "mon",
+  "rd",
+  "sb",
+  "bee",
+  "clock",
+  "jumble",
+  "mem",
+  "ws",
+  "spy",
+  "gap",
+  "rhyme",
+  "story",
+  "sight",
+  "bingo",
+  "mol"
+ ],
+ "session_warmup": "mol",
+ "session_main_pool": [
+  "train",
+  "pot",
+  "det",
+  "puz",
+  "mon",
+  "rd",
+  "sb",
+  "ws",
+  "mem",
+  "spy",
+  "gap",
+  "sight",
+  "bingo",
+  "rhyme",
+  "jumble",
+  "story"
+ ],
+ "session_finish_pool": [
+  "bee",
+  "mem",
+  "ws"
+ ]
+}

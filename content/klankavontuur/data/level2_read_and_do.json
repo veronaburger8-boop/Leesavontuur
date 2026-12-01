@@ -1,0 +1,235 @@
+{
+ "af": {
+  "choose": [
+   {
+    "tx": "Tik op die dier wat kan swem.",
+    "ok": "[vis.webp]",
+    "o": [
+     "[muis.webp]",
+     "[uil.webp]",
+     "[perd.webp]"
+    ]
+   },
+   {
+    "tx": "Tik op die dier wat kan vlieg.",
+    "ok": "[uil.webp]",
+    "o": [
+     "[muis.webp]",
+     "[perd.webp]",
+     "[vis.webp]"
+    ]
+   },
+   {
+    "tx": "Tik op die ding wat jy kan eet.",
+    "ok": "[koek.webp]",
+    "o": [
+     "[stoel.webp]",
+     "[boek.webp]",
+     "[skoen.webp]"
+    ]
+   }
+  ],
+  "colour": [
+   {
+    "tx": "Maak die dak geel en die muur blou.",
+    "need": {
+     "roof": "yellow",
+     "wall": "blue"
+    }
+   },
+   {
+    "tx": "Maak die dak swart en die muur groen.",
+    "need": {
+     "roof": "black",
+     "wall": "green"
+    }
+   }
+  ],
+  "move": [
+   {
+    "tx": "Sleep die muis na die kaas.",
+    "obj": "[muis.webp]",
+    "t": [
+     [
+      "[kaas.webp]",
+      "a"
+     ],
+     [
+      "[koek.webp]",
+      "b"
+     ],
+     [
+      "[boom.webp]",
+      "c"
+     ]
+    ]
+   },
+   {
+    "tx": "Sit die uil in die boom.",
+    "obj": "[uil.webp]",
+    "t": [
+     [
+      "[boom.webp]",
+      "a"
+     ],
+     [
+      "[huis.webp]",
+      "b"
+     ],
+     [
+      "[stoel.webp]",
+      "c"
+     ]
+    ]
+   }
+  ],
+  "order": [
+   {
+    "tx": "Tik op die vis, dan op die boot.",
+    "seq": [
+     "[vis.webp]",
+     "[boot.webp]"
+    ],
+    "o": [
+     "[huis.webp]",
+     "[muis.webp]"
+    ]
+   },
+   {
+    "tx": "Tik op die uil, dan op die maan.",
+    "seq": [
+     "[uil.webp]",
+     "[maan.webp]"
+    ],
+    "o": [
+     "[boom.webp]",
+     "[koek.webp]"
+    ]
+   }
+  ],
+  "yn": [
+   {
+    "tx": "Kan ’n vis vlieg?",
+    "a": false,
+    "pic": "[vis.webp]"
+   },
+   {
+    "tx": "Kan ’n uil vlieg?",
+    "a": true,
+    "pic": "[uil.webp]"
+   }
+  ]
+ },
+ "en": {
+  "choose": [
+   {
+    "tx": "Tap the one that can swim.",
+    "ok": "[vis.webp]",
+    "o": [
+     "[king.webp]",
+     "[clock.webp]",
+     "[sock.webp]"
+    ]
+   },
+   {
+    "tx": "Tap the one that can fly.",
+    "ok": "[bee.webp]",
+    "o": [
+     "[frog.webp]",
+     "[sock.webp]",
+     "[clock.webp]"
+    ]
+   }
+  ],
+  "colour": [
+   {
+    "tx": "Paint the roof red and the wall green.",
+    "need": {
+     "roof": "red",
+     "wall": "green"
+    }
+   },
+   {
+    "tx": "Paint the roof black and the wall red.",
+    "need": {
+     "roof": "black",
+     "wall": "red"
+    }
+   }
+  ],
+  "move": [
+   {
+    "tx": "Put the duck in the pool.",
+    "obj": "[duck.webp]",
+    "t": [
+     [
+      "[pool.webp]",
+      "a"
+     ],
+     [
+      "[rock.webp]",
+      "b"
+     ],
+     [
+      "[boom.webp]",
+      "c"
+     ]
+    ]
+   },
+   {
+    "tx": "Put the frog on the rock.",
+    "obj": "[frog.webp]",
+    "t": [
+     [
+      "[rock.webp]",
+      "a"
+     ],
+     [
+      "[pool.webp]",
+      "b"
+     ],
+     [
+      "[boom.webp]",
+      "c"
+     ]
+    ]
+   }
+  ],
+  "order": [
+   {
+    "tx": "Tap the fish, then the boat.",
+    "seq": [
+     "[vis.webp]",
+     "[boot.webp]"
+    ],
+    "o": [
+     "[duck.webp]",
+     "[king.webp]"
+    ]
+   },
+   {
+    "tx": "Tap the moon, then the star.",
+    "seq": [
+     "[maan.webp]",
+     "[ster.webp]"
+    ],
+    "o": [
+     "[bee.webp]",
+     "[ring.webp]"
+    ]
+   }
+  ],
+  "yn": [
+   {
+    "tx": "Can a duck swim?",
+    "a": true,
+    "pic": "[duck.webp]"
+   },
+   {
+    "tx": "Can a rock swim?",
+    "a": false,
+    "pic": "[rock.webp]"
+   }
+  ]
+ }
+}

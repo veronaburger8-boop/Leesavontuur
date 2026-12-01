@@ -1,0 +1,40 @@
+{
+ "af": [
+  {
+   "pic": "[uil.webp][boom.webp]",
+   "s": "Die uil sit in die boom."
+  },
+  {
+   "pic": "[muis.webp][kaas.webp]",
+   "s": "Die muis eet die kaas."
+  },
+  {
+   "pic": "[boer.webp][skaap.webp]",
+   "s": "Die boer het ’n groot skaap."
+  },
+  {
+   "pic": "[slak.webp][blaar.webp]",
+   "s": "Die slak sit op die blaar.",
+   "x": "boom"
+  }
+ ],
+ "en": [
+  {
+   "pic": "[bee.webp][boom.webp]",
+   "s": "The bee is in the tree."
+  },
+  {
+   "pic": "[duck.webp][pool.webp]",
+   "s": "The duck can swim."
+  },
+  {
+   "pic": "[frog.webp][rock.webp]",
+   "s": "The frog is on the rock."
+  },
+  {
+   "pic": "[king.webp][ring.webp]",
+   "s": "The king has a ring.",
+   "x": "rock"
+  }
+ ]
+}

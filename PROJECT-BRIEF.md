@@ -341,6 +341,7 @@ A game-based phonics programme for younger children, in Afrikaans and English, t
 
 - **Content as data (step 1, December 2026):** levels, games, sounds, words with chunks, sight words, game rounds and screen text live in the database (`klank_*` tables), imported unchanged from `content/klankavontuur/data` by `npm run klank:import`, which also writes `content/klankavontuur/import-report.md` for the owner. Items the check flags are imported "in review"; children only ever see published content (enforced by the database).
 - **Recordings and pictures:** the owner's 604 recordings and 234 pictures are served with the website from `public/klank/`; recording names follow the prototype (`src/lib/klank/clips.ts`). No computer voice: a missing recording means silence.
+- **Owner decision (December 2026):** *on* and *in* were added to the English Level 1 sight words, so the Level 1 English sentences that use them are allowed (the existing recordings of *on* and *in* are used).
 - Next steps follow the handover's build order (section 13), checking with the owner before each one.
 
 ## Appendix: writing guide for new passages

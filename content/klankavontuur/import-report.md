@@ -1,7 +1,7 @@
 # Klankavontuur import report
 
 Written automatically by `npm run klank:import` from the files in `content/klankavontuur/data`. Nothing was rewritten.
-Items under **Please check** were imported as **In review** (6 in all), so children won't see them until you approve them. Everything else was imported as **Published**.
+Items under **Please check** were imported as **In review** (0 in all), so children won't see them until you approve them. Everything else was imported as **Published**.
 
 ## Summary
 
@@ -9,21 +9,14 @@ Items under **Please check** were imported as **In review** (6 in all), so child
 | --- | --- | --- | --- | --- |
 | Sounds | 21 | 17 | 24 | 18 |
 | Words | 57 | 75 | 53 | 63 |
-| Sight words | 37 | 12 | 38 | 9 |
+| Sight words | 37 | 12 | 40 | 9 |
 
 Games: 19. Rounds and other game content: 127 (train 8, pot 8, det 10, puz 8, mon 16, rd 33, sb 16, bee 4, clock 8, story 8, gap 8).
 Recordings: 604 (301 Afrikaans, 303 English). Pictures: 234. Screen texts: 200.
 
 ## Please check
 
-| Where | What to check |
-| --- | --- |
-| English Level 1 rd round #1 (level1_fixed_rounds.json en.rd[0]) | Level 1 sentences may only use CVC words and Level 1 sight words: “on” is neither. |
-| English Level 1 rd round #2 (level1_fixed_rounds.json en.rd[1]) | Level 1 sentences may only use CVC words and Level 1 sight words: “on” is neither. |
-| English Level 1 rd round #3 (level1_fixed_rounds.json en.rd[2]) | Level 1 sentences may only use CVC words and Level 1 sight words: “in” is neither. |
-| English Level 1 rd round #4 (level1_fixed_rounds.json en.rd[3]) | Level 1 sentences may only use CVC words and Level 1 sight words: “in”, “on” are neither. |
-| English Level 1 sb round #3 (level1_fixed_rounds.json en.sb[2]) | Level 1 sentences may only use CVC words and Level 1 sight words: “on” is neither. |
-| English Level 1 sb round #4 (level1_fixed_rounds.json en.sb[3]) | Level 1 sentences may only use CVC words and Level 1 sight words: “in” is neither. |
+Nothing: every word, sound and round passed the checks. ✅
 
 ## Good to know (not blocking)
 

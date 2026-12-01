@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "content:convert": "tsx scripts/import-lessons.ts",
+    "klank:import": "tsx scripts/import-klank.ts",
     "test": "vitest run",
     "test:db": "TEST_DATABASE_URL=postgres://postgres:postgres@localhost/leesavontuur_test vitest run supabase",
     "make-admin": "tsx --env-file=.env.local scripts/make-admin.ts"

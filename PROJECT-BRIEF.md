@@ -335,9 +335,13 @@ A public section of the site (also for visitors who have not signed up) with sho
 - The owner writes or approves every article. Claude may help draft, but nothing is published without the owner's review.
 - Planned for Phase 6, or earlier if the owner wants it at launch.
 
-## 13. Future product: Klanke Avontuur
+## 13. Klankavontuur (the phonics companion)
 
-A separate website for younger children (Grade R and Grade 1, before Term 3) that teaches the sounds needed for Leesavontuur Level 1. To be built after Leesavontuur.
+A game-based phonics programme for younger children, in Afrikaans and English, that teaches the sounds needed for Leesavontuur Level 1. It is built on the Leesavontuur platform (same accounts, child profiles, Paystack billing and look). The full specification is the owner's handover, `content/klankavontuur/HANDOVER.md`, with the approved prototype in `content/klankavontuur/prototype/`; where they differ, ask the owner.
+
+- **Content as data (step 1, December 2026):** levels, games, sounds, words with chunks, sight words, game rounds and screen text live in the database (`klank_*` tables), imported unchanged from `content/klankavontuur/data` by `npm run klank:import`, which also writes `content/klankavontuur/import-report.md` for the owner. Items the check flags are imported "in review"; children only ever see published content (enforced by the database).
+- **Recordings and pictures:** the owner's 604 recordings and 234 pictures are served with the website from `public/klank/`; recording names follow the prototype (`src/lib/klank/clips.ts`). No computer voice: a missing recording means silence.
+- Next steps follow the handover's build order (section 13), checking with the owner before each one.
 
 ## Appendix: writing guide for new passages
 

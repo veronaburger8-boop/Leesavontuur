@@ -483,6 +483,29 @@ describe.skipIf(!url)("database access rules", () => {
     expect((await db.query("select count(*)::int as n from public.parent_contacts where parent_id = $1", [waParent])).rows[0].n).toBe(0);
   });
 
+  it("shows Klankavontuur content to signed-in users only when published; staff see and change everything", async () => {
+    const n = async (who: string | null, sql: string) => Number((await as(who, async (q) => (await q(sql)).rows))[0].n);
+    // The imported content is there, with the items the check flagged waiting in review.
+    expect(Number((await db.query("select count(*) as n from public.klank_words")).rows[0].n)).toBeGreaterThan(200);
+    const review = Number((await db.query("select count(*) as n from public.klank_rounds where status = 'in_review'")).rows[0].n);
+    expect(review).toBeGreaterThan(0);
+    const all = Number((await db.query("select count(*) as n from public.klank_rounds")).rows[0].n);
+    expect(await n(ids.parentA, "select count(*) as n from public.klank_rounds")).toBe(all - review);
+    expect(await n(ids.parentA, "select count(*) as n from public.klank_rounds where status <> 'published'")).toBe(0);
+    expect(await n(ids.admin, "select count(*) as n from public.klank_rounds")).toBe(all);
+    // A draft word is hidden from parents, even asked for by name.
+    await db.query("update public.klank_words set status = 'draft' where language = 'af' and level = 1 and word = 'kat'");
+    expect(await n(ids.parentA, "select count(*) as n from public.klank_words where word = 'kat' and language = 'af'")).toBe(0);
+    await db.query("update public.klank_words set status = 'published' where language = 'af' and level = 1 and word = 'kat'");
+    // Parents can't add or change content; visitors can't read it at all.
+    await expect(as(ids.parentA, (q) => q("insert into public.klank_words (language, level, word, chunks) values ('af', 1, 'zzz', '{z,z,z}')"))).rejects.toThrow(/row-level security/);
+    expect(await as(ids.parentA, async (q) => (await q("update public.klank_words set image = 'x.webp' where word = 'kat'")).rowCount, true)).toBe(0);
+    await expect(as(null, (q) => q("select * from public.klank_words"))).rejects.toThrow(/permission denied/);
+    await expect(as(null, (q) => q("select * from public.klank_ui_text"))).rejects.toThrow(/permission denied/);
+    // Afrikaans stays exactly as written.
+    expect((await db.query("select word from public.klank_sight_words where language = 'af' and word = 'sê'")).rows).toHaveLength(1);
+  });
+
   it("deletes a family's children when the account is deleted", async () => {
     await db.query("delete from auth.users where id = $1", [ids.parentA]);
     const { rows } = await db.query("select count(*)::int as n from public.learners where parent_id = $1", [ids.parentA]);

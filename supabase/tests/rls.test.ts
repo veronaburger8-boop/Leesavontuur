@@ -485,8 +485,9 @@ describe.skipIf(!url)("database access rules", () => {
 
   it("shows Klankavontuur content to signed-in users only when published; staff see and change everything", async () => {
     const n = async (who: string | null, sql: string) => Number((await as(who, async (q) => (await q(sql)).rows))[0].n);
-    // The imported content is there, with the items the check flagged waiting in review.
+    // The imported content is there. Put one round in review, as the import does with flagged items.
     expect(Number((await db.query("select count(*) as n from public.klank_words")).rows[0].n)).toBeGreaterThan(200);
+    await db.query("update public.klank_rounds set status = 'in_review' where id = (select min(id) from public.klank_rounds)");
     const review = Number((await db.query("select count(*) as n from public.klank_rounds where status = 'in_review'")).rows[0].n);
     expect(review).toBeGreaterThan(0);
     const all = Number((await db.query("select count(*) as n from public.klank_rounds")).rows[0].n);

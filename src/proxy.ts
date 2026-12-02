@@ -1,9 +1,14 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { CHILD_COOKIE, isChildPath, isParentPath } from "@/lib/child-mode";
+import { isKlankHost, klankRewrite } from "@/lib/klank/site";
 import { updateSession } from "@/lib/supabase/proxy";
 
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  // Klankavontuur has its own address and look: its pages live under /ka.
+  const klankHost = isKlankHost(request.headers.get("host"));
+  const klankPath = klankHost ? klankRewrite(path) : null;
+  request.headers.set("x-site", klankHost || path === "/ka" || path.startsWith("/ka/") ? "klank" : "lees");
 
   // In child mode the parent area is locked until the parent enters the PIN.
   if (request.cookies.get(CHILD_COOKIE)?.value === "1" && isParentPath(path)) {
@@ -31,6 +36,13 @@ export async function proxy(request: NextRequest) {
       path: "/",
       maxAge: 60 * 60 * 24 * 30,
     });
+  if (klankPath) {
+    const url = request.nextUrl.clone();
+    url.pathname = klankPath;
+    const rewritten = NextResponse.rewrite(url, { request: { headers: request.headers } });
+    response.cookies.getAll().forEach((c) => rewritten.cookies.set(c));
+    return rewritten;
+  }
   return response;
 }
 

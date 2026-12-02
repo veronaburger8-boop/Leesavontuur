@@ -6,6 +6,7 @@ import "@fontsource/baloo-2/600.css";
 import "@fontsource/baloo-2/800.css";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { ServiceWorker } from "@/components/install-app";
 import { SiteHeader } from "@/components/site-header";
 import { getLocale, translator } from "@/lib/i18n";
@@ -44,6 +45,16 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   const t = translator(locale);
+  // Klankavontuur (its own address, pages under /ka) brings its own look: no Leesavontuur header or footer.
+  if ((await headers()).get("x-site") === "klank")
+    return (
+      <html lang={locale}>
+        <body className="klank-body">
+          <ServiceWorker />
+          {children}
+        </body>
+      </html>
+    );
   return (
     <html lang={locale}>
       <body>

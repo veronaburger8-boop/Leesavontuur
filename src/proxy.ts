@@ -11,7 +11,9 @@ export async function proxy(request: NextRequest) {
   request.headers.set("x-site", klankHost || path === "/ka" || path.startsWith("/ka/") ? "klank" : "lees");
 
   // In child mode the parent area is locked until the parent enters the PIN.
-  if (request.cookies.get(CHILD_COOKIE)?.value === "1" && isParentPath(path)) {
+  // Child mode looks at the page itself (on Klankavontuur's address "/ouers" is the page "/ka/ouers").
+  const page = klankPath ?? path;
+  if (request.cookies.get(CHILD_COOKIE)?.value === "1" && isParentPath(page)) {
     const url = request.nextUrl.clone();
     url.pathname = "/unlock";
     url.search = `?next=${encodeURIComponent(path + request.nextUrl.search)}`;
@@ -28,7 +30,7 @@ export async function proxy(request: NextRequest) {
     request.headers.has("next-router-prefetch") ||
     request.headers.get("purpose") === "prefetch" ||
     (request.headers.get("sec-purpose") ?? "").includes("prefetch");
-  if (isChildPath(path) && request.method === "GET" && !alreadyChild && !prefetch)
+  if (isChildPath(page) && request.method === "GET" && !alreadyChild && !prefetch)
     response.cookies.set(CHILD_COOKIE, "1", {
       httpOnly: true,
       sameSite: "lax",

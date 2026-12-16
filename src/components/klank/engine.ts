@@ -8,15 +8,34 @@
 //   - recordings and pictures are files served with the website, and there is
 //     no computer voice: a missing recording stays silent;
 //   - everything works inside `root`, so it can live inside a React page.
-// Sessions and the report (handover step 3) are not switched on yet.
+// Sessions and the report (handover step 3): when a child is chosen, the
+// level per language comes from the parent, the session history comes from
+// the server, and each finished session is saved (opts.onSession).
 
 import { clipPath, imagePath, slug } from "@/lib/klank/clips";
 import type { KlankPayload } from "@/lib/klank/payload";
+
+/** A finished session, as saved for the parent report. */
+export interface KlankSessionResult {
+  lang: "af" | "en";
+  level: number;
+  games: { id: string; rounds: number; first: number; secs: number; miss: string[] }[];
+}
 
 export interface KlankOptions {
   lang: "af" | "en";
   level: 1 | 2;
   onChange?: (state: { lang: "af" | "en"; level: number }) => void;
+  /** The child's level per language, set by the parent. When given, children can't change the level. */
+  levels?: Record<"af" | "en", number>;
+  /** Per "af1", "en2" …: "right first time" % of earlier sessions (oldest first). */
+  history?: Record<string, number[]>;
+  /** Per "af1" …: the main games of the last session, so the next one differs. */
+  lastGames?: Record<string, string[]>;
+  /** Per "af1" …: sounds and words missed in recent sessions, offered more often. */
+  practise?: Record<string, string[]>;
+  /** Shows the session button, and saves each finished session. */
+  onSession?: (result: KlankSessionResult) => void;
 }
 
 /** Starts the games inside `root` (which holds the header and main area). Returns a function that stops them. */
@@ -94,13 +113,15 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
   function home(){
     S.sess=null;S.tok++;try{speechSynthesis.cancel()}catch(e){}
     $('#tag').textContent=t('tag');
-    $('#main').innerHTML=`  <div class="lvl-pick"><span>${t('levelPick')}</span>${[1,2].map(l=>`<button class="small${S.level===l?' on':''}" data-lv="${l}">${t('level')} ${l}</button>`).join('')}</div>
+    $('#main').innerHTML=`${opts.onSession?`<button class="sesscard" id="sess"><span class="ic">⭐</span><span><b>${t('session')}</b><span class="sk">${t('sessSub')}</span></span></button>`:''}
+    ${opts.levels?`<p class="lvl-pick"><span>${t('level')} ${S.level}</span></p>`:`<div class="lvl-pick"><span>${t('levelPick')}</span>${[1,2].map(l=>`<button class="small${S.level===l?' on':''}" data-lv="${l}">${t('level')} ${l}</button>`).join('')}</div>`}
     <div class="hero"><h2>${t('hello')}</h2><p>${t('hellosub')}</p></div>
     <div class="grid">${gamesNow().map(g=>`<button class="gt" data-g="${g.id}"><span class="ic">${g.ic}</span><span><b>${g.n[S.lang]}</b><span class="sk">${g.sk[S.lang]}</span></span></button>`).join('')}</div>`;
     $$('.gt').forEach(b=>b.onclick=()=>openGame(b.dataset.g));
     $$('[data-lv]').forEach(b=>b.onclick=()=>setLevel(+b.dataset.lv));
+    const sb=$('#sess');if(sb)sb.onclick=startSession;
   }
-  function setLang(l){S.lang=l;opts.onChange&&opts.onChange({lang:l,level:S.level});$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  function setLang(l){S.lang=l;if(opts.levels)S.level=opts.levels[l]===2?2:1;opts.onChange&&opts.onChange({lang:l,level:S.level});$$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
     if(S.cur)openGame(S.cur);else home()}
   $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
   $('#home').onclick=()=>{S.cur=null;home()};
@@ -430,7 +451,10 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
     }
   }
 
-  function pickW(n){return shuffle(POOL()).slice(0,n)}
+  // Words missed in recent sessions come back more often (up to half of a game's words).
+  const KEY=()=>S.lang+S.level;
+  const practiseIn=list=>{const p=(opts.practise&&opts.practise[KEY()])||[];return list.filter(x=>p.includes(Array.isArray(x)?x[0]:x))};
+  function pickW(n){const pr=shuffle(practiseIn(POOL())).slice(0,Math.floor(n/2));return shuffle([...pr,...shuffle(POOL().filter(x=>!pr.includes(x))).slice(0,n-pr.length)])}
   function near(w,k){return POOL().filter(x=>x[0]!==w).map(x=>[x,[...x[0]].filter((c,i)=>c===w[i]).length+Math.random()*0.9]).sort((a,b)=>b[1]-a[1]).slice(0,k).map(x=>x[0])}
   function genTrain(){return pickW(4).map(([w,e,c])=>({w,e,s:c,q:c[Math.floor(Math.random()*c.length)],o:near(w,2)}))}
   function genPot(){return pickW(4).map(([w,e,c])=>({s:c,o:[[w,e],...near(w,2)]}))}
@@ -683,9 +707,9 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
   /* ---------- sessions ---------- */
   const SESS_MAIN=payload.games.filter(g=>g.role==='main'||g.role==='main_finish').map(g=>g.id),SESS_FUN=payload.games.filter(g=>g.role==='finish'||g.role==='main_finish').map(g=>g.id);
   function startSession(){
-    let last=[];try{last=JSON.parse(localStorage.getItem('klank-last-'+S.lang+S.level)||'[]')}catch(e){}
+    const last=(opts.lastGames&&opts.lastGames[KEY()])||[];
     const MAIN=SESS_MAIN.filter(x=>S.level===1||L2GAMES.includes(x));let pool=shuffle(MAIN.filter(x=>!last.includes(x)));if(pool.length<3)pool=shuffle(MAIN);
-    const main=pool.slice(0,3);try{localStorage.setItem('klank-last-'+S.lang+S.level,JSON.stringify(main))}catch(e){}
+    const main=pool.slice(0,3);if(opts.lastGames)opts.lastGames[KEY()]=main;
     const fun=shuffle(SESS_FUN.filter(x=>!main.includes(x)&&(S.level===1||L2GAMES.includes(x))));const queue=['mol',...main,fun[0]||'bee'];
     S.tok++;S.cur=null;S.sess=null;
     const G=id=>GAMES.find(g=>g.id===id);
@@ -710,10 +734,12 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
     const s=S.sess;S.sess=null;S.cur=null;
     const tot=s.res.reduce((a,r)=>a+r.rounds,0),fst=s.res.reduce((a,r)=>a+r.first,0),avg=tot?Math.round(fst/tot*100):100;
     const miss=[...new Set(s.res.flatMap(r=>r.miss))];
-    const key='klank-hist-'+S.lang+S.level;let hist=[];try{hist=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-    const prev=hist.length?hist[hist.length-1].avg:null;hist.push({d:Date.now(),avg});hist=hist.slice(-10);
-    try{localStorage.setItem(key,JSON.stringify(hist))}catch(e){}
-    const levelUp=hist.length>=3&&hist.slice(-3).every(h=>h.avg>=90);
+    // Earlier sessions come from the server; this one is added and saved for the parent report.
+    opts.history=opts.history||{};const hist=(opts.history[KEY()]=opts.history[KEY()]||[]);
+    const prev=hist.length?hist[hist.length-1]:null;hist.push(avg);
+    const levelUp=hist.length>=3&&hist.slice(-3).every(h=>h>=90)&&S.level<Math.max(...payload.games.flatMap(g=>g.levels));
+    if(opts.practise)opts.practise[KEY()]=[...new Set([...miss,...(opts.practise[KEY()]||[])])].slice(0,30);
+    opts.onSession&&opts.onSession({lang:S.lang,level:S.level,games:s.res.map(r=>({id:r.id,rounds:r.rounds,first:r.first,secs:r.secs,miss:r.miss.map(String)}))});
     const G=id=>GAMES.find(g=>g.id===id);
     $('#main').innerHTML=`<div class="panel"><div class="win"><div class="stars">🏆</div><h3>${t('repTitle')}</h3></div>
      <div class="repkid">${s.res.map(r=>`<div class="repg"><span class="ic">${G(r.id).ic}</span><b>${G(r.id).n[S.lang]}</b><span class="rs">${'⭐'.repeat(starsOf(r))}<span class="dim">${'⭐'.repeat(3-starsOf(r))}</span></span></div>`).join('')}</div>
@@ -745,7 +771,7 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
 
   /* 11 Whack-a-Mole */
   function gMol(ctx){
-    const pool=FL(),targets=shuffle(pool).slice(0,3);let r=0,k=0;
+    const pool=FL(),pr=shuffle(practiseIn(pool)).slice(0,1),targets=[...pr,...shuffle(pool.filter(x=>!pr.includes(x)))].slice(0,3);let r=0,k=0;
     function round(){
       ctx.dots(r,targets.length);ctx.fb('');const x=targets[r];ctx.item=x;let hits=0,running=true,timer=null;const need=3;
       ctx.instr(t('molI'));ctx.onSpeak=()=>say(snd(x));

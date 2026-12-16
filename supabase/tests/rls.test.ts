@@ -507,6 +507,37 @@ describe.skipIf(!url)("database access rules", () => {
     expect((await db.query("select word from public.klank_sight_words where language = 'af' and word = 'sê'")).rows).toHaveLength(1);
   });
 
+  it("keeps Klankavontuur levels and sessions for the child's own parent only, with totals worked out by the database", async () => {
+    const rone = (await db.query("select id from public.learners where name = 'Rone' and parent_id = $1", [ids.parentA])).rows[0].id;
+    // The parent sets a level; another family can neither see nor set it.
+    await as(ids.parentA, (q) => q("insert into public.klank_child_levels (learner_id, language, level) values ($1, 'af', 2)", [rone]), true);
+    await expect(as(ids.parentB, (q) => q("insert into public.klank_child_levels (learner_id, language, level) values ($1, 'en', 2)", [rone]))).rejects.toThrow(/row-level security/);
+    expect(await as(ids.parentB, async (q) => (await q("select * from public.klank_child_levels")).rows)).toHaveLength(0);
+
+    // A finished session is saved through the function, which works out the totals.
+    const games = [
+      { id: "mol", rounds: 3, first: 3, secs: 40, miss: [] },
+      { id: "train", rounds: 4, first: 2, secs: 120, miss: ["kat", "s"] },
+      { id: "bee", rounds: 3, first: 3, secs: 60, miss: [] },
+    ];
+    await as(ids.parentA, (q) => q("select public.record_klank_session($1, 'af', 2::smallint, $2::jsonb)", [rone, JSON.stringify(games)]), true);
+    const saved = await as(ids.parentA, async (q) => (await q("select rounds, first_try, pct, seconds, practise from public.klank_sessions where learner_id = $1", [rone])).rows);
+    expect(saved).toEqual([{ rounds: 10, first_try: 8, pct: 80, seconds: 220, practise: ["kat", "s"] }]);
+
+    // Not for someone else's child, not with made-up games, and never written directly.
+    await expect(as(ids.parentB, (q) => q("select public.record_klank_session($1, 'af', 1::smallint, $2::jsonb)", [rone, JSON.stringify(games)]))).rejects.toThrow(/not_your_child/);
+    await expect(
+      as(ids.parentA, (q) => q("select public.record_klank_session($1, 'af', 1::smallint, $2::jsonb)", [rone, JSON.stringify([{ id: "nope", rounds: 1, first: 1, secs: 1, miss: [] }])])),
+    ).rejects.toThrow(/bad_game/);
+    await expect(
+      as(ids.parentA, (q) => q("select public.record_klank_session($1, 'af', 1::smallint, $2::jsonb)", [rone, JSON.stringify([{ id: "mol", rounds: 2, first: 5, secs: 1, miss: [] }])])),
+    ).rejects.toThrow(/bad_game/);
+    await expect(as(ids.parentA, (q) => q("insert into public.klank_sessions (learner_id, language, level, games, rounds, first_try, pct, seconds) values ($1, 'af', 1, '[{}]', 1, 1, 100, 1)", [rone]))).rejects.toThrow(/permission denied/);
+    // Other families and staff don't see a child's sessions.
+    expect(await as(ids.parentB, async (q) => (await q("select * from public.klank_sessions")).rows)).toHaveLength(0);
+    expect(await as(ids.admin, async (q) => (await q("select * from public.klank_sessions")).rows)).toHaveLength(0);
+  });
+
   it("deletes a family's children when the account is deleted", async () => {
     await db.query("delete from auth.users where id = $1", [ids.parentA]);
     const { rows } = await db.query("select count(*)::int as n from public.learners where parent_id = $1", [ids.parentA]);

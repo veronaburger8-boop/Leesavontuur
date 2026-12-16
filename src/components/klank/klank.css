@@ -295,3 +295,25 @@
 .klank-app .lb{font-size:48px;min-width:64px}
 .klank-app .choice{width:100px;height:100px;font-size:52px}
 .klank-app .instr p{font-size:20px}}
+
+/* Additions for the website (not in the prototype): links that look like buttons, the child picker and the parent page. */
+.klank-app a{color:var(--leaf)}
+.klank-app a.button{display:inline-block;font:inherit;text-decoration:none;cursor:pointer;border-radius:14px;border:2px solid var(--leaf);background:var(--paper);color:var(--leaf);padding:10px 18px;font-weight:700}
+.klank-app a.button.primary{background:var(--leaf);color:var(--paper)}
+.klank-app a.button.small{padding:6px 12px;font-size:15px}
+.klank-app a.button.big,.klank-app button.big{font-size:22px;padding:14px 28px}
+.klank-app .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+.klank-app .kid{display:grid;place-items:center;gap:6px;background:var(--paper);border:3px solid transparent;border-radius:22px;padding:22px;text-decoration:none;color:var(--ink);font-family:var(--display);font-weight:800;font-size:30px}
+.klank-app .kid:hover{border-color:var(--sun)}
+.klank-app .kid .ic{font-size:54px}
+.klank-app .prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.klank-app .prow select{font:inherit;padding:6px 10px;border-radius:10px;border:2px solid var(--stone);background:var(--paper);color:var(--ink)}
+.klank-app .notice{border-radius:16px;padding:12px 16px;margin:12px 0}
+.klank-app .notice.ok{background:var(--leaf-soft)}
+.klank-app .notice.info{background:var(--sun-soft)}
+.klank-app .notice.bad{background:var(--error-soft);color:var(--error)}
+.klank-app .field{display:grid;gap:6px;margin:10px 0}
+.klank-app .field input{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--stone);background:var(--paper);color:var(--ink);max-width:320px}
+.klank-app .check{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.klank-app .sesslist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.klank-app .sesslist li{display:flex;flex-wrap:wrap;gap:12px;background:var(--sky);border-radius:12px;padding:8px 12px}

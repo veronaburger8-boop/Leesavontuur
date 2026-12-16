@@ -8,12 +8,14 @@ export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: "Not signed in" }, { status: 401 });
   const { supabase, user, profile } = session;
-  const [learners, { data: subscription }, { data: payments }, { data: contact }] = await Promise.all([
+  const [learners, { data: subscription }, { data: payments }, { data: contact }, { data: klankLevels }, { data: klankSessions }] = await Promise.all([
     listLearners(supabase),
     supabase.from("subscriptions").select("status, pilot, paid_until, started_at, cancelled_at").eq("parent_id", user.id).maybeSingle(),
     // Parents can't read the payment log directly, so it is fetched for them here (their own rows only).
     createAdminClient().from("payment_events").select("payment_status, amount_cents, received_at").eq("parent_id", user.id).order("received_at"),
     supabase.from("parent_contacts").select("phone, wants_group").eq("parent_id", user.id).maybeSingle(),
+    supabase.from("klank_child_levels").select("learner_id, language, level"),
+    supabase.from("klank_sessions").select("learner_id, language, level, finished_at, games, rounds, first_try, pct, seconds, practise").order("finished_at"),
   ]);
   const body = {
     exportedAt: new Date().toISOString(),
@@ -32,6 +34,12 @@ export async function GET() {
       grade: l.grade,
       addedAt: l.created_at,
       languages: l.learner_languages.map((x) => ({ language: x.language, level: x.level, readingWordsPerMinute: x.reading_wpm })),
+      klankavontuur: {
+        levels: (klankLevels ?? []).filter((k) => k.learner_id === l.id).map((k) => ({ language: k.language, level: k.level })),
+        sessions: (klankSessions ?? [])
+          .filter((k) => k.learner_id === l.id)
+          .map((k) => ({ language: k.language, level: k.level, finishedAt: k.finished_at, rightFirstTimePct: k.pct, seconds: k.seconds, games: k.games, practise: k.practise })),
+      },
     })),
   };
   return new NextResponse(JSON.stringify(body, null, 2), {

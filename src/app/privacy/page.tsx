@@ -28,7 +28,11 @@ const af = (
       <li>die vlak in elke taal en gunsteling-onderwerpe;</li>
       <li>lesresultate: datum, leesspoed (woorde per minuut) en punte vir begrip, woordherkenning, grammatika en woordeskat;</li>
       <li>plasingstoetse, versoeke om na die volgende vlak te gaan, en jou besluite daaroor;</li>
-      <li>speletjies: hoe lank gespeel is, hoeveel reg was, en die moeilikheidsvlak van elke speletjie.</li>
+      <li>speletjies: hoe lank gespeel is, hoeveel reg was, en die moeilikheidsvlak van elke speletjie;</li>
+      <li>
+        Klankavontuur: die vlak in elke taal, en vir elke klaar sessie die datum, elke speletjie se aantal rondtes, hoeveel met die eerste probeer reg
+        was, hoe lank dit geduur het, en die klanke en woorde om te oefen.
+      </li>
     </ul>
     <p>Ons vra nie vir vanne, geboortedatums, foto&apos;s, skole, adresse of ID-nommers nie. Die oogspeletjies gebruik nie die kamera nie.</p>
 
@@ -148,7 +152,11 @@ const en = (
       <li>the level in each language and favourite topics;</li>
       <li>lesson results: date, reading speed (words per minute) and scores for comprehension, word recognition, grammar and vocabulary;</li>
       <li>placement tests, requests to move to the next level, and your decisions about them;</li>
-      <li>games: how long was played, how many were right, and the difficulty level of each game.</li>
+      <li>games: how long was played, how many were right, and the difficulty level of each game;</li>
+      <li>
+        Klankavontuur: the level in each language, and for each finished session the date, each game&apos;s number of rounds, how many were right first
+        time, how long it took, and the sounds and words to practise.
+      </li>
     </ul>
     <p>We don&apos;t ask for surnames, dates of birth, photos, schools, addresses or ID numbers. The eye games don&apos;t use the camera.</p>
 

@@ -1,32 +1,65 @@
 "use client";
 
 import "./klank.css";
-import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { saveKlankSession } from "@/app/ka/actions";
 import type { KlankPayload } from "@/lib/klank/payload";
-import { mountKlank } from "./engine";
+import { type KlankOptions, mountKlank } from "./engine";
 
 const STATE_KEY = "klank-state";
 
-/** Klankavontuur's game area: the prototype's header and games, filled with the published content. */
-export function KlankPlayer({ payload, lang }: { payload: KlankPayload; lang: "af" | "en" }) {
+export interface KlankChildState {
+  id: string;
+  name: string;
+  levels: Record<"af" | "en", number>;
+  history: Record<string, number[]>;
+  lastGames: Record<string, string[]>;
+  practise: Record<string, string[]>;
+}
+
+/**
+ * Klankavontuur's game area: the prototype's header and games, filled with the
+ * published content. With a child chosen, the parent's levels apply and each
+ * finished session is saved for the parent report.
+ */
+export function KlankPlayer({ payload, lang, child, chooseHref }: { payload: KlankPayload; lang: "af" | "en"; child?: KlankChildState; chooseHref?: string }) {
   const root = useRef<HTMLDivElement>(null);
+  const [saveFailed, setSaveFailed] = useState(false);
   useEffect(() => {
-    // The last language and level used on this device (until parents choose them per child, step 3).
+    // The last language used on this device (and, without a child, the level).
     let saved: { lang?: string; level?: number } = {};
     try {
       saved = JSON.parse(localStorage.getItem(STATE_KEY) || "{}");
     } catch {}
-    const stop = mountKlank(root.current!, payload, {
-      lang: saved.lang === "en" || saved.lang === "af" ? saved.lang : lang,
-      level: saved.level === 2 ? 2 : 1,
+    const startLang = saved.lang === "en" || saved.lang === "af" ? saved.lang : lang;
+    const opts: KlankOptions = {
+      lang: startLang,
+      level: child ? (child.levels[startLang] === 2 ? 2 : 1) : saved.level === 2 ? 2 : 1,
       onChange: (s) => {
         try {
           localStorage.setItem(STATE_KEY, JSON.stringify(s));
         } catch {}
       },
-    });
-    return stop;
-  }, [payload, lang]);
+    };
+    if (child) {
+      // Copies, so the games can add to them while playing.
+      opts.levels = child.levels;
+      opts.history = structuredClone(child.history);
+      opts.lastGames = structuredClone(child.lastGames);
+      opts.practise = structuredClone(child.practise);
+      opts.onSession = (result) => {
+        const attempt = (tries: number): Promise<void> =>
+          saveKlankSession(child.id, result).then((ok) => {
+            if (ok) setSaveFailed(false);
+            else if (tries > 1) return new Promise((r) => setTimeout(r, 2000)).then(() => attempt(tries - 1));
+            else setSaveFailed(true);
+          }, () => (tries > 1 ? new Promise((r) => setTimeout(r, 2000)).then(() => attempt(tries - 1)) : setSaveFailed(true)));
+        void attempt(3);
+      };
+    }
+    return mountKlank(root.current!, payload, opts);
+  }, [payload, lang, child]);
   return (
     <div className="klank-app" ref={root}>
       <header>
@@ -35,6 +68,11 @@ export function KlankPlayer({ payload, lang }: { payload: KlankPayload; lang: "a
           <small id="tag" />
         </h1>
         <div className="lang">
+          {child && chooseHref && (
+            <Link className="button small" href={chooseHref} title={lang === "af" ? "Kies 'n ander kind" : "Choose another child"}>
+              🧒 {child.name}
+            </Link>
+          )}
           <button className="small" data-l="af" type="button">
             Afrikaans
           </button>
@@ -43,6 +81,11 @@ export function KlankPlayer({ payload, lang }: { payload: KlankPayload; lang: "a
           </button>
         </div>
       </header>
+      {saveFailed && (
+        <p className="feedback bad" role="alert" style={{ textAlign: "center" }}>
+          {lang === "af" ? "Die sessie kon nie gestoor word nie. Kyk of daar internet is." : "The session could not be saved. Check the internet connection."}
+        </p>
+      )}
       <main id="main" />
     </div>
   );

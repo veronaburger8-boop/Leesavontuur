@@ -18,6 +18,11 @@ const text = {
   switchLanguageLabel: { af: "Switch to English", en: "Skakel oor na Afrikaans" },
   logIn: { af: "Teken in", en: "Log in" },
   logOut: { af: "Teken uit", en: "Log out" },
+  signedInAs: { af: "Jy is ingeteken as", en: "You are signed in as" },
+  unlockOtherAccount: {
+    af: "Tik die wagwoord van hierdie rekening. Is dit die verkeerde rekening, of het jy die wagwoord vergeet? Teken uit en teken weer in.",
+    en: "Type this account's password. Wrong account, or forgot the password? Log out and log in again.",
+  },
   signUp: { af: "Skep 'n rekening", en: "Create an account" },
   parentArea: { af: "Ouerarea", en: "Parent area" },
   adminArea: { af: "Admin", en: "Admin" },

@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Message } from "@/components/message";
 import { requireAccount, safeNext } from "@/lib/auth";
 import { getLocale, translator } from "@/lib/i18n";
+import { logOut } from "@/app/actions";
 import { unlockWithPassword, unlockWithPin } from "./actions";
 
 export const metadata = { title: "Parent area", robots: { index: false, follow: false } };
 
 /** Opens the parent area again after a child has used the device. */
 export default async function UnlockPage({ searchParams }: PageProps<"/unlock">) {
-  const { supabase } = await requireAccount("/unlock");
+  const { supabase, user } = await requireAccount("/unlock");
   const [{ next, error }, locale, { data: hasPin }] = await Promise.all([searchParams, getLocale(), supabase.rpc("has_parent_pin")]);
   const t = translator(locale);
   const target = safeNext(typeof next === "string" ? next : undefined);
@@ -50,6 +51,12 @@ export default async function UnlockPage({ searchParams }: PageProps<"/unlock">)
             </div>
           </form>
         )}
+        <p className="muted" style={{ marginTop: 24 }}>
+          {t("signedInAs")} <strong>{user.email}</strong>. {t("unlockOtherAccount")}
+        </p>
+        <form action={logOut}>
+          <button type="submit">{t("logOut")}</button>
+        </form>
       </section>
     </main>
   );

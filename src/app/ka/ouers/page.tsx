@@ -12,6 +12,7 @@ import { klankHref } from "@/lib/klank/load";
 import { minutes, starsFor, suggestLevelUp } from "@/lib/klank/progress";
 import { klankText } from "@/lib/klank/text";
 import { MAX_CHILDREN } from "@/app/parent/data";
+import { logOut } from "@/app/actions";
 import { addKlankChild, answerLevelUp, beginKlankCheckout, cancelKlankSubscription, moveToBothProducts, setKlankLevel } from "../actions";
 
 export const metadata = { title: "Vir ouers" };
@@ -150,48 +151,6 @@ export default async function KlankParents({ searchParams }: PageProps<"/ka/ouer
         {sp.added && <p className="notice ok">{t.added}</p>}
         {error === "1" && <p className="notice bad">{t.failed}</p>}
 
-        <section className="panel" id="pay" style={{ marginBottom: 18 }}>
-          <h2 style={{ fontFamily: "var(--display)", margin: 0 }}>{t.payTitle}</h2>
-          {sp.paid && <p className="notice ok">{t.payThanks}</p>}
-          {typeof sp.bundle === "string" && <p className="notice ok">{t.payBundleDone(longDate(new Date(sp.bundle)))}</p>}
-          {sp.cancelled && <p className="notice ok">{t.payCancelled2}</p>}
-          {error === "cancel" && <p className="notice bad">{t.payCancelFailed}</p>}
-          {error === "card" && <p className="notice bad">{t.payCard}</p>}
-          <p>{payStatus}</p>
-          {access.billing_on && canMove && (
-            <form action={moveToBothProducts}>
-              <button className="primary" type="submit">
-                {t.payAddKlank}
-              </button>
-            </form>
-          )}
-          {access.billing_on && canSubscribe && (
-            <form action={beginKlankCheckout}>
-              <p className="sub">{t.paySecure}</p>
-              <div className="prow">
-                <button className="primary big" type="submit" name="product" value="klank">
-                  {t.payKlank}
-                </button>
-                <button className="big" type="submit" name="product" value="bundle">
-                  {t.payBundle}
-                </button>
-              </div>
-            </form>
-          )}
-          {canCancel && (
-            <details style={{ marginTop: 12 }}>
-              <summary>{t.payCancel}</summary>
-              <p className="sub">{t.payCancelHint}</p>
-              <form action={cancelKlankSubscription}>
-                <label className="check">
-                  <input type="checkbox" name="confirm" value="yes" required />
-                  <span>{t.payCancelConfirm}</span>
-                </label>
-                <button type="submit">{t.payCancel}</button>
-              </form>
-            </details>
-          )}
-        </section>
 
         {children.map((c, ci) => {
           const sessions = sessionsOf[ci];
@@ -264,9 +223,56 @@ export default async function KlankParents({ searchParams }: PageProps<"/ka/ouer
           </section>
         )}
 
+        <section className="panel" id="pay" style={{ marginTop: 18 }}>
+          <h2 style={{ fontFamily: "var(--display)", margin: 0 }}>{t.payTitle}</h2>
+          {sp.paid && <p className="notice ok">{t.payThanks}</p>}
+          {typeof sp.bundle === "string" && <p className="notice ok">{t.payBundleDone(longDate(new Date(sp.bundle)))}</p>}
+          {sp.cancelled && <p className="notice ok">{t.payCancelled2}</p>}
+          {error === "cancel" && <p className="notice bad">{t.payCancelFailed}</p>}
+          {error === "card" && <p className="notice bad">{t.payCard}</p>}
+          <p>{payStatus}</p>
+          {access.billing_on && canMove && (
+            <form action={moveToBothProducts}>
+              <button className="primary" type="submit">
+                {t.payAddKlank}
+              </button>
+            </form>
+          )}
+          {access.billing_on && canSubscribe && (
+            <form action={beginKlankCheckout}>
+              <p className="sub">{t.paySecure}</p>
+              <div className="prow">
+                <button className="primary big" type="submit" name="product" value="klank">
+                  {t.payKlank}
+                </button>
+                <button className="big" type="submit" name="product" value="bundle">
+                  {t.payBundle}
+                </button>
+              </div>
+            </form>
+          )}
+          {canCancel && (
+            <details style={{ marginTop: 12 }}>
+              <summary>{t.payCancel}</summary>
+              <p className="sub">{t.payCancelHint}</p>
+              <form action={cancelKlankSubscription}>
+                <label className="check">
+                  <input type="checkbox" name="confirm" value="yes" required />
+                  <span>{t.payCancelConfirm}</span>
+                </label>
+                <button type="submit">{t.payCancel}</button>
+              </form>
+            </details>
+          )}
+        </section>
         <p className="center" style={{ marginTop: 24 }}>
           <a href="https://www.leesavontuur.co.za/parent">{t.leesParents}</a>
         </p>
+        <form action={logOut} className="center" style={{ marginTop: 12 }}>
+          <button className="small" type="submit">
+            {t.logOut}
+          </button>
+        </form>
       </main>
     </div>
   );

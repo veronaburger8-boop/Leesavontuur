@@ -16,6 +16,8 @@ export async function proxy(request: NextRequest) {
   }
   const klankPath = klankHost ? klankRewrite(path) : null;
   request.headers.set("x-site", klankHost || path === "/ka" || path.startsWith("/ka/") ? "klank" : "lees");
+  // Klankavontuur's own pages draw their own header; shared pages (log in, sign up …) get a simple one.
+  request.headers.set("x-klank-shared", klankHost && !klankPath ? "1" : "0");
 
   // In child mode the parent area is locked until the parent enters the PIN.
   // Child mode looks at the page itself (on Klankavontuur's address "/ouers" is the page "/ka/ouers").

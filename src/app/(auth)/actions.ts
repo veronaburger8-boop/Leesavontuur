@@ -61,7 +61,7 @@ export async function signUp(formData: FormData) {
 export async function requestPasswordReset(formData: FormData) {
   const supabase = await createClient();
   await supabase.auth.resetPasswordForEmail(str(formData.get("email")), {
-    redirectTo: `${await siteUrl()}/auth/confirm?next=/reset-password`,
+    redirectTo: `${await returnBase()}/auth/confirm?next=/reset-password`,
   });
   // Always show the same message, so the form doesn't reveal who has an account.
   redirect("/forgot-password?sent=1");

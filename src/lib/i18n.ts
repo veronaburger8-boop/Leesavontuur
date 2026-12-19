@@ -18,6 +18,10 @@ const text = {
   switchLanguageLabel: { af: "Switch to English", en: "Skakel oor na Afrikaans" },
   logIn: { af: "Teken in", en: "Log in" },
   logOut: { af: "Teken uit", en: "Log out" },
+  klankHaveLees: {
+    af: "Het jy reeds 'n Leesavontuur-rekening? Dit werk hier ook: teken net in met dieselfde e-pos en wagwoord.",
+    en: "Already have a Leesavontuur account? It works here too: just log in with the same email and password.",
+  },
   signedInAs: { af: "Jy is ingeteken as", en: "You are signed in as" },
   unlockOtherAccount: {
     af: "Tik die wagwoord van hierdie rekening. Is dit die verkeerde rekening, of het jy die wagwoord vergeet? Teken uit en teken weer in.",

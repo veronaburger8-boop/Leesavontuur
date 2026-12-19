@@ -3,12 +3,14 @@ import { Message } from "@/components/message";
 import { getLocale, translator } from "@/lib/i18n";
 import { supportGroupOpen } from "@/lib/support-group";
 import { signUp } from "../actions";
+import { headers } from "next/headers";
 
 export const metadata = { title: "Sign up" };
 
 export default async function SignupPage({ searchParams }: PageProps<"/signup">) {
   const [{ error, detail, sent, next }, locale, groupOpen] = await Promise.all([searchParams, getLocale(), supportGroupOpen()]);
   const t = translator(locale);
+  const klank = (await headers()).get("x-site") === "klank";
   const errorText =
     error === "privacy"
       ? t("mustAcceptPrivacy")
@@ -24,6 +26,12 @@ export default async function SignupPage({ searchParams }: PageProps<"/signup">)
       <section className="panel">
         <h1>{t("signUp")}</h1>
         <p className="sub">{t("homeParents")}</p>
+        {/* One account for both programs: a Leesavontuur parent just logs in (signing up again sends no email). */}
+        {klank && !sent && (
+          <p className="message info">
+            {t("klankHaveLees")} <Link href="/login">{t("logIn")}</Link>
+          </p>
+        )}
         <Message kind="error">{errorText}</Message>
         {sent ? (
           <Message kind="ok">{t("checkEmail")}</Message>

@@ -23,6 +23,7 @@ const text = {
     signUp: "Begin gratis",
     play: "Speel",
     logIn: "Teken in",
+    parents: "Vir ouers",
     lees: "Ken jou kind al die klanke? Gaan na Leesavontuur",
   },
   en: {
@@ -32,6 +33,7 @@ const text = {
     signUp: "Start free",
     play: "Play",
     logIn: "Log in",
+    parents: "For parents",
     lees: "Does your child already know the sounds? Go to Leesavontuur",
   },
 };
@@ -42,6 +44,7 @@ export default async function KlankHome() {
   const t = text[locale];
   const staff = session ? isStaff(session.profile) : false;
   const speel = await klankHref("/speel");
+  const ouers = await klankHref("/ouers");
   return (
     <div className="klank-app">
       <header>
@@ -55,17 +58,22 @@ export default async function KlankHome() {
           <img src="/klank/images/train.webp" alt="" width={220} height={220} style={{ maxWidth: "60%", height: "auto" }} />
           <p style={{ fontSize: 20 }}>{open ? t.open : t.soon}</p>
           {session && (staff || open) ? (
-            <Link className="button primary big" href={speel}>
-              {t.play}
-            </Link>
+            <div className="prow" style={{ justifyContent: "center" }}>
+              <Link className="button primary big" href={speel}>
+                {t.play}
+              </Link>
+              <Link className="button" href={ouers}>
+                {t.parents}
+              </Link>
+            </div>
           ) : !session ? (
             <div className="prow" style={{ justifyContent: "center" }}>
               {open && (
-                <Link className="button primary big" href={`/signup?next=${encodeURIComponent(speel)}`}>
+                <Link className="button primary big" href={`/signup?next=${encodeURIComponent(ouers)}`}>
                   {t.signUp}
                 </Link>
               )}
-              <Link className="button" href={`/login?next=${encodeURIComponent(speel)}`}>
+              <Link className="button" href={`/login?next=${encodeURIComponent(ouers)}`}>
                 {t.logIn}
               </Link>
             </div>

@@ -16,6 +16,8 @@ export default async function KlankWhoPlays() {
   if (!(await klankOpenFor(session.supabase, isStaff(session.profile)))) redirect(await klankHref("/"));
   const [children, locale] = await Promise.all([klankChildren(session.supabase), getLocale()]);
   const t = klankText[locale];
+  // No child yet: straight to the parent page to add one.
+  if (!children.length) redirect(`${await klankHref("/ouers")}#add`);
   const hrefs = await Promise.all(children.map((c) => klankHref(`/speel/${c.id}`)));
   return (
     <div className="klank-app">

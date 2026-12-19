@@ -2391,3 +2391,17 @@ body {
   text-decoration: underline;
   font-size: 0.95rem;
 }
+
+/* Klankavontuur's address: a simple name header above shared pages (log in, sign up …). */
+.klank-shared-head {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 18px 16px 0;
+}
+.klank-shared-head a {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--leaf);
+  text-decoration: none;
+}

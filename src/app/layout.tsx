@@ -46,11 +46,17 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
   const t = translator(locale);
   // Klankavontuur (its own address, pages under /ka) brings its own look: no Leesavontuur header or footer.
-  if ((await headers()).get("x-site") === "klank")
+  const h = await headers();
+  if (h.get("x-site") === "klank")
     return (
       <html lang={locale}>
         <body className="klank-body">
           <ServiceWorker />
+          {h.get("x-klank-shared") === "1" && (
+            <header className="klank-shared-head">
+              <Link href="/">Klankavontuur</Link>
+            </header>
+          )}
           {children}
         </body>
       </html>

@@ -4,6 +4,7 @@ import { requireAccount, safeNext } from "@/lib/auth";
 import { getLocale, translator } from "@/lib/i18n";
 import { logOut } from "@/app/actions";
 import { unlockWithPassword, unlockWithPin } from "./actions";
+import { headers } from "next/headers";
 
 export const metadata = { title: "Parent area", robots: { index: false, follow: false } };
 
@@ -12,6 +13,7 @@ export default async function UnlockPage({ searchParams }: PageProps<"/unlock">)
   const { supabase, user } = await requireAccount("/unlock");
   const [{ next, error }, locale, { data: hasPin }] = await Promise.all([searchParams, getLocale(), supabase.rpc("has_parent_pin")]);
   const t = translator(locale);
+  const klank = (await headers()).get("x-site") === "klank";
   const target = safeNext(typeof next === "string" ? next : undefined);
   return (
     <main>
@@ -32,7 +34,7 @@ export default async function UnlockPage({ searchParams }: PageProps<"/unlock">)
               <button className="primary" type="submit">
                 {t("unlock")}
               </button>
-              <Link className="button" href="/learn">
+              <Link className="button" href={klank ? "/speel" : "/learn"}>
                 {t("backToReading")}
               </Link>
             </div>

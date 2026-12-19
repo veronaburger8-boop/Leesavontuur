@@ -1,7 +1,7 @@
 import { headers } from "next/headers";
 
 /** Version of the privacy policy that parents accept when they sign up. Change it when the policy changes. */
-export const PRIVACY_VERSION = "2026-12-16";
+export const PRIVACY_VERSION = "2026-12-19";
 
 /** The site's address, for links in emails. */
 export async function siteUrl(): Promise<string> {

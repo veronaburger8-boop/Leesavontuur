@@ -36,6 +36,11 @@ const af = (
       <li>
         Om aan te hou, kos Leesavontuur <strong>R99 per gesin per maand</strong>. Jy betaal niks tensy jy self &apos;n intekening begin.
       </li>
+      <li>
+        Klankavontuur (www.klankavontuur.co.za) werk op dieselfde manier: <strong>een gratis sessie per kind</strong>, daarna{" "}
+        <strong>R99 per gesin per maand</strong>, of <strong>R169 per gesin per maand vir Leesavontuur en Klankavontuur saam</strong>. Elke plan is vir
+        tot twee kinders. As jy reeds vir een inteken en die ander byvoeg, gaan dit dadelik oop en betaal jy R169 vanaf jou volgende betaaldatum.
+      </li>
       <li>Jy kan jou intekening enige tyd kanselleer; dit loop dan aan die einde van die betaalde maand af. Daar is geen kansellasiefooi nie.</li>
       <li>As ons die prys verander, laat weet ons jou minstens 30 dae vooraf.</li>
     </ul>
@@ -97,6 +102,11 @@ const en = (
       <li>After that, every new family can try Leesavontuur for free: <strong>one free lesson per child</strong>.</li>
       <li>
         To carry on, Leesavontuur costs <strong>R99 per family per month</strong>. You pay nothing unless you start a subscription yourself.
+      </li>
+      <li>
+        Klankavontuur (www.klankavontuur.co.za) works the same way: <strong>one free session per child</strong>, then{" "}
+        <strong>R99 per family per month</strong>, or <strong>R169 per family per month for Leesavontuur and Klankavontuur together</strong>. Each plan is
+        for up to two children. If you already subscribe to one and add the other, it opens straight away and you pay R169 from your next payment date.
       </li>
       <li>You can cancel your subscription at any time; it then ends at the end of the paid month. There is no cancellation fee.</li>
       <li>If we change the price, we will tell you at least 30 days in advance.</li>

@@ -2,7 +2,7 @@ import { requireStaff } from "@/lib/auth";
 import { cardProvider } from "@/lib/card-provider";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { eftReference } from "@/lib/paid-until";
-import { markEftPaid, saveEftDetails, saveSupportGroup, setBilling, setCardPayments, setPaidUntil, setPilot } from "./actions";
+import { markEftPaid, saveEftDetails, saveSupportGroup, setBilling, setCardPayments, setKlankOpen, setPaidUntil, setPilot } from "./actions";
 
 export const metadata = { title: "Families" };
 
@@ -11,6 +11,7 @@ interface Sub {
   status: string;
   pilot: boolean;
   paid_until: string | null;
+  product: string | null;
 }
 
 const when = (s: string | null) =>
@@ -31,16 +32,17 @@ export default async function FamiliesPage({ searchParams }: PageProps<"/admin/f
       </section>
     );
   const admin = createAdminClient();
-  const [{ data: setting }, { data: parents }, { data: users }, { data: learners }, { data: subs }, { data: events }, { data: cardSetting }, { data: eft }, { data: group }, { data: contacts }] = await Promise.all([
+  const [{ data: setting }, { data: parents }, { data: users }, { data: learners }, { data: subs }, { data: events }, { data: cardSetting }, { data: eft }, { data: group }, { data: klankSetting }, { data: contacts }] = await Promise.all([
     admin.from("app_settings").select("value").eq("key", "billing_on").single(),
     admin.from("profiles").select("id, display_name, role, created_at").order("created_at", { ascending: false }),
     admin.auth.admin.listUsers({ perPage: 1000 }),
     admin.from("learners").select("parent_id"),
-    admin.from("subscriptions").select("parent_id, status, pilot, paid_until"),
+    admin.from("subscriptions").select("parent_id, status, pilot, paid_until, product"),
     admin.from("payment_events").select("parent_id, payment_status, amount_cents, received_at").order("received_at", { ascending: false }).limit(20),
     admin.from("app_settings").select("value").eq("key", "card_payments").maybeSingle(),
     admin.from("eft_details").select("bank, account_name, account_number, branch_code, account_type").eq("id", 1).maybeSingle(),
     admin.from("support_group").select("invite_link").eq("id", 1).maybeSingle(),
+    admin.from("app_settings").select("value").eq("key", "klank_open").maybeSingle(),
     admin.from("parent_contacts").select("parent_id, phone, wants_group"),
   ]);
   const contactOf = new Map((contacts ?? []).map((c) => [c.parent_id, c]));
@@ -93,6 +95,35 @@ export default async function FamiliesPage({ searchParams }: PageProps<"/admin/f
               <div>
                 <button className="primary" type="submit">
                   Switch charging on
+                </button>
+              </div>
+            </form>
+          </>
+        )}
+      </section>
+
+      <section className="panel" id="klank">
+        <h2>Klankavontuur</h2>
+        {Number(klankSetting?.value) === 1 ? (
+          <>
+            <p className="message ok">Klankavontuur is OPEN to parents: each child gets one free session, then the family needs Klankavontuur (R99) or both (R169).</p>
+            <form action={setKlankOpen}>
+              <input type="hidden" name="on" value="0" />
+              <button type="submit">Close Klankavontuur (staff only)</button>
+            </form>
+          </>
+        ) : (
+          <>
+            <p className="message info">Klankavontuur is CLOSED: only you (staff) can play. Parents see &quot;coming soon&quot;.</p>
+            <form action={setKlankOpen} className="form">
+              <input type="hidden" name="on" value="1" />
+              <label className="check">
+                <input type="checkbox" name="confirm" value="yes" required />
+                <span>I have tried the games, the free session and a payment, and want parents to start using Klankavontuur.</span>
+              </label>
+              <div>
+                <button className="primary" type="submit">
+                  Open Klankavontuur to parents
                 </button>
               </div>
             </form>
@@ -190,7 +221,14 @@ export default async function FamiliesPage({ searchParams }: PageProps<"/admin/f
                     </td>
                     <td>{children(p.id)}</td>
                     <td>{when(p.created_at)}</td>
-                    <td>{s?.status && s.status !== "none" ? s.status : "–"}</td>
+                    <td>
+                      {s?.status && s.status !== "none" ? s.status : "–"}
+                      {s?.status && s.status !== "none" && s.product && (
+                        <span className="sub" style={{ display: "block", margin: 0 }}>
+                          {s.product === "bundle" ? "Lees + Klank" : s.product === "klank" ? "Klankavontuur" : "Leesavontuur"}
+                        </span>
+                      )}
+                    </td>
                     <td>{when(s?.paid_until ?? null)}</td>
                     <td>
                       <form action={setPilot}>

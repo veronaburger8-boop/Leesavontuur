@@ -7,7 +7,7 @@ import { signUp } from "../actions";
 export const metadata = { title: "Sign up" };
 
 export default async function SignupPage({ searchParams }: PageProps<"/signup">) {
-  const [{ error, detail, sent }, locale, groupOpen] = await Promise.all([searchParams, getLocale(), supportGroupOpen()]);
+  const [{ error, detail, sent, next }, locale, groupOpen] = await Promise.all([searchParams, getLocale(), supportGroupOpen()]);
   const t = translator(locale);
   const errorText =
     error === "privacy"
@@ -29,6 +29,8 @@ export default async function SignupPage({ searchParams }: PageProps<"/signup">)
           <Message kind="ok">{t("checkEmail")}</Message>
         ) : (
           <form action={signUp} className="form">
+            {/* Where to go after confirming the email address (Klankavontuur sends parents back to its games). */}
+            {typeof next === "string" && next.startsWith("/") && !next.startsWith("//") && <input type="hidden" name="next" value={next} />}
             <div className="field">
               <label htmlFor="name">{t("yourName")}</label>
               <input id="name" name="name" type="text" autoComplete="given-name" maxLength={80} />

@@ -1,5 +1,5 @@
 import { extendPaidUntil } from "@/lib/paid-until";
-import { type PaystackEvent, paystackConfig, PRICE_CENTS, webhookSignatureValid } from "@/lib/paystack";
+import { isProduct, type PaystackEvent, paystackConfig, productForCharge, webhookSignatureValid } from "@/lib/paystack";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
   }
   if (!parentId) return new Response("Unknown family", { status: 200 });
 
-  const { data: sub } = await admin.from("subscriptions").select("paid_until, started_at, paystack_subscription").eq("parent_id", parentId).maybeSingle();
+  const { data: sub } = await admin.from("subscriptions").select("paid_until, started_at, paystack_subscription, product").eq("parent_id", parentId).maybeSingle();
   // A message about an older subscription (after cancelling and subscribing again) must not touch the current one.
   const code = d.subscription_code ?? d.subscription?.subscription_code ?? null;
   const aboutOldSubscription = Boolean(code && sub?.paystack_subscription && code !== sub.paystack_subscription);
@@ -51,10 +51,12 @@ export async function POST(request: Request) {
   switch (event.event) {
     case "charge.success": {
       await log("PAYSTACK SUCCESS", d.amount ?? null);
-      // Only the full R99 in rand counts.
-      if (d.status !== "success" || d.amount !== PRICE_CENTS || d.currency !== "ZAR") return new Response("OK", { status: 200 });
+      // Only a full monthly price in rand counts: R99 for one product, R169 for both.
+      const product = productForCharge(d.amount, meta?.product, isProduct(sub?.product) ? sub.product : null);
+      if (d.status !== "success" || d.currency !== "ZAR" || !product) return new Response("OK", { status: 200 });
       Object.assign(update, {
         status: "active",
+        product,
         paid_until: extendPaidUntil(sub?.paid_until ?? null, now).toISOString(),
         started_at: sub?.started_at ?? now.toISOString(),
         cancelled_at: null,

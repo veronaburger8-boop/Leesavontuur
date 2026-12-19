@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { headers } from "next/headers";
 import { buildPayload, type GameRow, type KlankPayload, type ListRow, type MediaRow, type RoundRow, type UiRow, type WordRow } from "./payload";
+import { siteUrl } from "@/lib/site";
 import { isKlankHost } from "./site";
 
 /**
@@ -43,4 +44,12 @@ export async function klankHref(path: string): Promise<string> {
   const onKlank = isKlankHost((await headers()).get("host"));
   if (onKlank) return path;
   return path === "/" ? "/ka" : `/ka${path}`;
+}
+
+/** A full address for a Klankavontuur page, for payment pages to send the parent back to. */
+export async function klankUrl(path: string): Promise<string> {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
+  if (isKlankHost(host)) return `https://${host.split(":")[0]}${path}`;
+  return `${await siteUrl()}${await klankHref(path)}`;
 }

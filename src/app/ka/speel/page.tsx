@@ -3,17 +3,17 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession, isStaff } from "@/lib/auth";
 import { getLocale } from "@/lib/i18n";
-import { klankChildren } from "@/lib/klank/children";
+import { klankChildren, klankOpenFor } from "@/lib/klank/children";
 import { klankHref } from "@/lib/klank/load";
 import { klankText } from "@/lib/klank/text";
 
 export const metadata = { title: "Speel" };
 
-/** "Who's playing today?": the family's children, for the child to pick. Until the launch only staff can play. */
+/** "Who's playing today?": the family's children, for the child to pick. Until the owner opens Klankavontuur only staff can play. */
 export default async function KlankWhoPlays() {
   const session = await getSession();
   if (!session) redirect(`/login?next=${encodeURIComponent(await klankHref("/speel"))}`);
-  if (!isStaff(session.profile)) redirect(await klankHref("/"));
+  if (!(await klankOpenFor(session.supabase, isStaff(session.profile)))) redirect(await klankHref("/"));
   const [children, locale] = await Promise.all([klankChildren(session.supabase), getLocale()]);
   const t = klankText[locale];
   const hrefs = await Promise.all(children.map((c) => klankHref(`/speel/${c.id}`)));

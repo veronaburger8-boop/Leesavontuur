@@ -509,6 +509,7 @@ describe.skipIf(!url)("database access rules", () => {
 
   it("keeps Klankavontuur levels and sessions for the child's own parent only, with totals worked out by the database", async () => {
     const rone = (await db.query("select id from public.learners where name = 'Rone' and parent_id = $1", [ids.parentA])).rows[0].id;
+    await db.query("update public.app_settings set value = 1 where key = 'klank_open'");
     // The parent sets a level; another family can neither see nor set it.
     await as(ids.parentA, (q) => q("insert into public.klank_child_levels (learner_id, language, level) values ($1, 'af', 2)", [rone]), true);
     await expect(as(ids.parentB, (q) => q("insert into public.klank_child_levels (learner_id, language, level) values ($1, 'en', 2)", [rone]))).rejects.toThrow(/row-level security/);
@@ -536,6 +537,50 @@ describe.skipIf(!url)("database access rules", () => {
     // Other families and staff don't see a child's sessions.
     expect(await as(ids.parentB, async (q) => (await q("select * from public.klank_sessions")).rows)).toHaveLength(0);
     expect(await as(ids.admin, async (q) => (await q("select * from public.klank_sessions")).rows)).toHaveLength(0);
+  });
+
+  it("gives each child one free Klankavontuur session, then needs Klankavontuur or both; pilot families only get Leesavontuur free", async () => {
+    const setting = (key: string, value: number) => db.query("update public.app_settings set value = $2 where key = $1", [key, value]);
+    const may = async (who: string, learner: string) => (await as(who, async (q) => (await q("select * from public.klank_may_play($1)", [learner])).rows))[0];
+    const record = (who: string, learner: string) =>
+      as(who, (q) => q("select public.record_klank_session($1, 'af', 1::smallint, $2::jsonb)", [learner, JSON.stringify([{ id: "mol", rounds: 3, first: 3, secs: 30, miss: [] }])]), true);
+    // A new family for this test (the others already have two children).
+    const fam = "00000000-0000-0000-0000-0000000000cc";
+    await db.query("insert into auth.users (id, email, raw_user_meta_data) values ($1, 'klank@example.com', '{\"privacy_version\": \"2026-12\"}')", [fam]);
+    const kid = await as(fam, async (q) => (await q("insert into public.learners (name) values ('Klein') returning id")).rows[0].id, true);
+    await setting("billing_on", 1);
+    try {
+      // Closed: only staff may play.
+      await setting("klank_open", 0);
+      expect(await may(fam, kid)).toEqual({ may_play: false, has_access: false, trial: false });
+      await setting("klank_open", 1);
+      // The free session, then a subscription is needed.
+      expect(await may(fam, kid)).toEqual({ may_play: true, has_access: false, trial: true });
+      await record(fam, kid);
+      expect((await may(fam, kid)).may_play).toBe(false);
+      await expect(record(fam, kid)).rejects.toThrow(/subscription_needed/);
+      // A pilot family keeps Leesavontuur free, but not Klankavontuur.
+      await db.query("insert into public.subscriptions (parent_id, pilot) values ($1, true) on conflict (parent_id) do update set pilot = true, paid_until = null, product = 'lees'", [fam]);
+      expect((await may(fam, kid)).may_play).toBe(false);
+      expect((await as(fam, async (q) => (await q("select * from public.my_access()")).rows))[0]).toMatchObject({ has_access: true, klank_access: false });
+      // Paying for Klankavontuur opens it (and not Leesavontuur); both opens both.
+      await db.query("update public.subscriptions set pilot = false, status = 'active', product = 'klank', paid_until = now() + interval '20 days' where parent_id = $1", [fam]);
+      expect(await may(fam, kid)).toEqual({ may_play: true, has_access: true, trial: false });
+      expect((await as(fam, async (q) => (await q("select * from public.my_access()")).rows))[0]).toMatchObject({ has_access: false, klank_access: true, product: "klank" });
+      await db.query("update public.subscriptions set product = 'bundle' where parent_id = $1", [fam]);
+      expect((await as(fam, async (q) => (await q("select * from public.my_access()")).rows))[0]).toMatchObject({ has_access: true, klank_access: true });
+      // Leesavontuur only: Klankavontuur is locked after the free session.
+      await db.query("update public.subscriptions set product = 'lees' where parent_id = $1", [fam]);
+      expect((await may(fam, kid)).may_play).toBe(false);
+      // Another family's child: never.
+      expect((await may(ids.parentA, kid)).may_play).toBe(false);
+      // Parents can't give themselves a product.
+      expect(await as(fam, async (q) => (await q("update public.subscriptions set product = 'bundle'")).rowCount, true).catch(() => 0)).toBe(0);
+    } finally {
+      await setting("billing_on", 0);
+      await db.query("delete from public.subscriptions where parent_id = $1", [fam]);
+      await db.query("delete from auth.users where id = $1", [fam]);
+    }
   });
 
   it("deletes a family's children when the account is deleted", async () => {

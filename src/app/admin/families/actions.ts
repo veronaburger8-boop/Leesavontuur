@@ -41,6 +41,15 @@ const parentFrom = (formData: FormData) => {
   return id;
 };
 
+/** Opens Klankavontuur to parents (free session, then a subscription), or keeps it for staff only. */
+export async function setKlankOpen(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const on = formData.get("on") === "1";
+  if (on && formData.get("confirm") !== "yes") redirect("/admin/families?error=confirm#klank");
+  const { error } = await supabase.from("app_settings").update({ value: on ? 1 : 0, updated_at: new Date().toISOString() }).eq("key", "klank_open");
+  redirect(error ? "/admin/families?error=1#klank" : "/admin/families?saved=1#klank");
+}
+
 /** Shows or hides the card payment option (PayFast) for parents. */
 export async function setCardPayments(formData: FormData) {
   const { supabase } = await requireAdmin();

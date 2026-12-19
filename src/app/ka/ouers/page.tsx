@@ -2,14 +2,17 @@ import "@/components/klank/klank.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireParent, isStaff } from "@/lib/auth";
+import { cardProvider } from "@/lib/card-provider";
+import { dueDate } from "@/lib/paid-until";
+import { getMyAccess } from "@/lib/subscription";
 import { getLocale } from "@/lib/i18n";
-import { klankChildren, klankSessions, maxKlankLevel, pctsAt, type KlankSessionRow } from "@/lib/klank/children";
+import { klankChildren, klankOpenFor, klankSessions, maxKlankLevel, pctsAt, type KlankSessionRow } from "@/lib/klank/children";
 import type { KlankLang } from "@/lib/klank/clips";
 import { klankHref } from "@/lib/klank/load";
 import { minutes, starsFor, suggestLevelUp } from "@/lib/klank/progress";
 import { klankText } from "@/lib/klank/text";
 import { MAX_CHILDREN } from "@/app/parent/data";
-import { addKlankChild, answerLevelUp, setKlankLevel } from "../actions";
+import { addKlankChild, answerLevelUp, beginKlankCheckout, cancelKlankSubscription, moveToBothProducts, setKlankLevel } from "../actions";
 
 export const metadata = { title: "Vir ouers" };
 
@@ -19,14 +22,15 @@ const LANGS: KlankLang[] = ["af", "en"];
 export default async function KlankParents({ searchParams }: PageProps<"/ka/ouers">) {
   const href = await klankHref("/ouers");
   const { supabase, profile } = await requireParent(href);
-  // Until the launch (billing, step 4) only staff use Klankavontuur.
-  if (!isStaff(profile)) redirect(await klankHref("/"));
-  const [sp, locale, children, max, { data: games }] = await Promise.all([
+  // Until the owner opens Klankavontuur only staff use it.
+  if (!(await klankOpenFor(supabase, isStaff(profile)))) redirect(await klankHref("/"));
+  const [sp, locale, children, max, { data: games }, access] = await Promise.all([
     searchParams,
     getLocale(),
     klankChildren(supabase),
     maxKlankLevel(supabase),
     supabase.from("klank_games").select("id, icon, name").eq("status", "published"),
+    getMyAccess(supabase),
   ]);
   const t = klankText[locale];
   const sessionsOf = await Promise.all(children.map((c) => klankSessions(supabase, c.id)));
@@ -37,6 +41,30 @@ export default async function KlankParents({ searchParams }: PageProps<"/ka/ouer
   const date = (s: string) =>
     new Date(s).toLocaleString(locale === "af" ? "af-ZA" : "en-ZA", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Africa/Johannesburg" });
   const error = typeof sp.error === "string" ? sp.error : null;
+  const longDate = (d: Date) => d.toLocaleDateString(locale === "af" ? "af-ZA" : "en-ZA", { day: "numeric", month: "long", year: "numeric", timeZone: "Africa/Johannesburg" });
+
+  // The subscription (shared with Leesavontuur: one per family).
+  const provider = cardProvider();
+  const paidUp = access.paid_until !== null && new Date(access.paid_until) > new Date();
+  const hasKlank = access.klank_access;
+  const leesOnly = access.status === "active" && paidUp && access.product === "lees" && access.card;
+  const canMove = leesOnly && access.paystack && provider.name === "Paystack";
+  const canCancel = access.card && (access.status === "active" || access.status === "failed") && (access.product === "klank" || access.product === "bundle");
+  const canSubscribe = provider.name === "Paystack" && !hasKlank && !leesOnly && !(access.status === "active" && paidUp && access.card);
+  const productName = access.product ? t.products[access.product] : "";
+  const payStatus = !access.billing_on
+    ? t.payFree
+    : access.status === "active" && paidUp && hasKlank
+      ? t.payActive(productName, longDate(dueDate(access.paid_until!)))
+      : access.status === "cancelled" && paidUp && hasKlank
+        ? t.payCancelled(longDate(new Date(access.paid_until!)))
+        : access.status === "failed"
+          ? t.payFailed
+          : access.status === "pending"
+            ? t.payPending
+            : leesOnly
+              ? t.payLeesOnly
+              : t.payNone;
 
   const report = (sessions: KlankSessionRow[]) => {
     const last = sessions[0];
@@ -121,6 +149,49 @@ export default async function KlankParents({ searchParams }: PageProps<"/ka/ouer
         {sp.saved && <p className="notice ok">{t.saved}</p>}
         {sp.added && <p className="notice ok">{t.added}</p>}
         {error === "1" && <p className="notice bad">{t.failed}</p>}
+
+        <section className="panel" id="pay" style={{ marginBottom: 18 }}>
+          <h2 style={{ fontFamily: "var(--display)", margin: 0 }}>{t.payTitle}</h2>
+          {sp.paid && <p className="notice ok">{t.payThanks}</p>}
+          {typeof sp.bundle === "string" && <p className="notice ok">{t.payBundleDone(longDate(new Date(sp.bundle)))}</p>}
+          {sp.cancelled && <p className="notice ok">{t.payCancelled2}</p>}
+          {error === "cancel" && <p className="notice bad">{t.payCancelFailed}</p>}
+          {error === "card" && <p className="notice bad">{t.payCard}</p>}
+          <p>{payStatus}</p>
+          {access.billing_on && canMove && (
+            <form action={moveToBothProducts}>
+              <button className="primary" type="submit">
+                {t.payAddKlank}
+              </button>
+            </form>
+          )}
+          {access.billing_on && canSubscribe && (
+            <form action={beginKlankCheckout}>
+              <p className="sub">{t.paySecure}</p>
+              <div className="prow">
+                <button className="primary big" type="submit" name="product" value="klank">
+                  {t.payKlank}
+                </button>
+                <button className="big" type="submit" name="product" value="bundle">
+                  {t.payBundle}
+                </button>
+              </div>
+            </form>
+          )}
+          {canCancel && (
+            <details style={{ marginTop: 12 }}>
+              <summary>{t.payCancel}</summary>
+              <p className="sub">{t.payCancelHint}</p>
+              <form action={cancelKlankSubscription}>
+                <label className="check">
+                  <input type="checkbox" name="confirm" value="yes" required />
+                  <span>{t.payCancelConfirm}</span>
+                </label>
+                <button type="submit">{t.payCancel}</button>
+              </form>
+            </details>
+          )}
+        </section>
 
         {children.map((c, ci) => {
           const sessions = sessionsOf[ci];

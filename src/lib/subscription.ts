@@ -12,16 +12,36 @@ export interface MyAccess {
   free_lessons: number;
   /** True when the family pays by card (Paystack or PayFast, charged monthly); false for bank transfers (EFT). */
   card: boolean;
+  /** What the family pays for: Leesavontuur, Klankavontuur or both (null without a subscription). */
+  product: "lees" | "klank" | "bundle" | null;
+  klank_access: boolean;
+  klank_open: boolean;
+  /** Paying by card through Paystack: can move to both products from the next payment date. */
+  paystack: boolean;
 }
 
 /** The signed-in parent's subscription situation (the database decides). */
 export async function getMyAccess(supabase: SupabaseClient): Promise<MyAccess> {
   const [{ data }, { data: sub }] = await Promise.all([
-    supabase.rpc("my_access").single<Omit<MyAccess, "card">>(),
+    supabase.rpc("my_access").single<Omit<MyAccess, "card" | "paystack">>(),
     supabase.from("subscriptions").select("provider, payfast_token, paystack_subscription").maybeSingle(),
   ]);
-  const base = data ?? { billing_on: false, has_access: true, pilot: false, status: "none" as const, paid_until: null, free_lessons: 1 };
-  return { ...base, card: Boolean(sub?.provider || sub?.payfast_token || sub?.paystack_subscription) };
+  const base = data ?? {
+    billing_on: false,
+    has_access: true,
+    pilot: false,
+    status: "none" as const,
+    paid_until: null,
+    free_lessons: 1,
+    product: null,
+    klank_access: false,
+    klank_open: false,
+  };
+  return {
+    ...base,
+    card: Boolean(sub?.provider || sub?.payfast_token || sub?.paystack_subscription),
+    paystack: sub?.provider === "paystack" && Boolean(sub?.paystack_subscription),
+  };
 }
 
 /** May this child do another lesson or play? (Free lesson, pilot, or a paid-up subscription.) */

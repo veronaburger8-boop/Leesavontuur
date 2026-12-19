@@ -36,6 +36,10 @@ export interface KlankOptions {
   practise?: Record<string, string[]>;
   /** Shows the session button, and saves each finished session. */
   onSession?: (result: KlankSessionResult) => void;
+  /** The free session: only the session can be played (no single games from the menu). */
+  sessionOnly?: boolean;
+  /** After the free session's report: the child taps "Klaar". */
+  onTrialDone?: () => void;
 }
 
 /** Starts the games inside `root` (which holds the header and main area). Returns a function that stops them. */
@@ -115,8 +119,8 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
     $('#tag').textContent=t('tag');
     $('#main').innerHTML=`${opts.onSession?`<button class="sesscard" id="sess"><span class="ic">⭐</span><span><b>${t('session')}</b><span class="sk">${t('sessSub')}</span></span></button>`:''}
     ${opts.levels?`<p class="lvl-pick"><span>${t('level')} ${S.level}</span></p>`:`<div class="lvl-pick"><span>${t('levelPick')}</span>${[1,2].map(l=>`<button class="small${S.level===l?' on':''}" data-lv="${l}">${t('level')} ${l}</button>`).join('')}</div>`}
-    <div class="hero"><h2>${t('hello')}</h2><p>${t('hellosub')}</p></div>
-    <div class="grid">${gamesNow().map(g=>`<button class="gt" data-g="${g.id}"><span class="ic">${g.ic}</span><span><b>${g.n[S.lang]}</b><span class="sk">${g.sk[S.lang]}</span></span></button>`).join('')}</div>`;
+    ${opts.sessionOnly?'':`<div class="hero"><h2>${t('hello')}</h2><p>${t('hellosub')}</p></div>
+    <div class="grid">${gamesNow().map(g=>`<button class="gt" data-g="${g.id}"><span class="ic">${g.ic}</span><span><b>${g.n[S.lang]}</b><span class="sk">${g.sk[S.lang]}</span></span></button>`).join('')}</div>`}`;
     $$('.gt').forEach(b=>b.onclick=()=>openGame(b.dataset.g));
     $$('[data-lv]').forEach(b=>b.onclick=()=>setLevel(+b.dataset.lv));
     const sb=$('#sess');if(sb)sb.onclick=startSession;
@@ -750,8 +754,10 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
       <h3>${t('repPractise')}</h3>${miss.length?`<div class="wall missed">${miss.map(w=>`<span>${w}</span>`).join('')}</div>`:`<p>${t('repNone')}</p>`}
       ${levelUp?`<p class="lvl">🎉 ${t('repLevel')}</p>`:''}
      </details>
-     <div class="center" style="margin-top:18px"><button class="primary" id="ag">${t('repAgain')}</button> <button id="b3">${t('back')}</button></div></div>`;
-    say(t('well'));$('#ag').onclick=startSession;$('#b3').onclick=()=>home();
+     <div class="center" style="margin-top:18px">${opts.sessionOnly?`<button class="primary big" id="td">${t('done')}</button>`:`<button class="primary" id="ag">${t('repAgain')}</button> <button id="b3">${t('back')}</button>`}</div></div>`;
+    say(t('well'));
+    if(opts.sessionOnly){$('#td').onclick=()=>{$('#td').disabled=true;opts.onTrialDone&&opts.onTrialDone()};return}
+    $('#ag').onclick=startSession;$('#b3').onclick=()=>home();
   }
 
   /* 10 Flash Sounds */

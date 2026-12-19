@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { paystackConfig, webhookSignatureValid } from "./paystack";
+import { paystackConfig, productForCharge, webhookSignatureValid } from "./paystack";
 
 describe("paystackConfig", () => {
   it("is off without a key, and knows test from live", () => {
@@ -24,5 +24,24 @@ describe("webhookSignatureValid", () => {
     expect(webhookSignatureValid(body, sign(body, "sk_test_other"), "sk_test_abc")).toBe(false);
     expect(webhookSignatureValid(body, null, "sk_test_abc")).toBe(false);
     expect(webhookSignatureValid(body, "short", "sk_test_abc")).toBe(false);
+  });
+});
+
+describe("productForCharge", () => {
+  it("uses the product named at checkout when the amount matches", () => {
+    expect(productForCharge(9900, "klank", null)).toBe("klank");
+    expect(productForCharge(16900, "bundle", "lees")).toBe("bundle");
+  });
+
+  it("uses the family's product for monthly charges", () => {
+    expect(productForCharge(9900, undefined, "klank")).toBe("klank");
+    expect(productForCharge(16900, undefined, "bundle")).toBe("bundle");
+  });
+
+  it("goes by the amount when nothing else fits, and refuses wrong amounts", () => {
+    expect(productForCharge(16900, undefined, "lees")).toBe("bundle");
+    expect(productForCharge(9900, undefined, null)).toBe("lees");
+    expect(productForCharge(100, "klank", "klank")).toBeNull();
+    expect(productForCharge(9900, "bundle", null)).toBe("lees");
   });
 });

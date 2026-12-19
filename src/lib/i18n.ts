@@ -302,6 +302,32 @@ const text = {
     en: "The last payment didn't go through. Please check your card; if it has expired, cancel and subscribe again with your new card.",
   },
   subscribeButton: { af: "Teken in: R99 per maand", en: "Subscribe: R99 per month" },
+  subscribeLees: { af: "Leesavontuur: R99 per maand", en: "Leesavontuur: R99 per month" },
+  subscribeBundle: { af: "Leesavontuur + Klankavontuur: R169 per maand", en: "Leesavontuur + Klankavontuur: R169 per month" },
+  subChoose: { af: "Kies wat jy wil hê. Albei is vir tot twee kinders.", en: "Choose what you'd like. Both are for up to two children." },
+  subProduct: { af: "Julle teken in vir: {product}.", en: "Your subscription: {product}." },
+  productLees: { af: "Leesavontuur", en: "Leesavontuur" },
+  productKlank: { af: "Klankavontuur", en: "Klankavontuur" },
+  productBundle: { af: "Leesavontuur en Klankavontuur", en: "Leesavontuur and Klankavontuur" },
+  bundleTitle: { af: "Klankavontuur vir jonger kinders", en: "Klankavontuur for younger children" },
+  bundleIntro: {
+    af: "Klankavontuur leer jong kinders hul klanke met speletjies, in Afrikaans en Engels: 'n goeie voorbereiding vir Leesavontuur. Saam kos albei R169 per maand, net R70 meer.",
+    en: "Klankavontuur teaches young children their sounds with games, in Afrikaans and English: good preparation for Leesavontuur. Together both cost R169 a month, only R70 more.",
+  },
+  addKlankButton: { af: "Voeg Klankavontuur by (R169 vir albei)", en: "Add Klankavontuur (R169 for both)" },
+  addLeesButton: { af: "Voeg Leesavontuur by (R169 vir albei)", en: "Add Leesavontuur (R169 for both)" },
+  addLeesNote: {
+    af: "Julle teken in vir Klankavontuur. Leesavontuur gaan dadelik oop, en vanaf jou volgende betaaldatum word R169 per maand gedebiteer in plaas van R99. Jy hoef nie jou kaart weer in te tik nie.",
+    en: "You subscribe to Klankavontuur. Leesavontuur opens straight away, and from your next payment date your card is charged R169 a month instead of R99. You don't need to enter your card again.",
+  },
+  addKlankNote: {
+    af: "Klankavontuur gaan dadelik oop. Jou kaart word vanaf jou volgende betaaldatum R169 per maand gedebiteer in plaas van R99. Jy hoef nie jou kaart weer in te tik nie.",
+    en: "Klankavontuur opens straight away. From your next payment date your card is charged R169 a month instead of R99. You don't need to enter your card again.",
+  },
+  bundleDone: {
+    af: "Klankavontuur is nou oop by www.klankavontuur.co.za. Vanaf {date} word R169 per maand gedebiteer.",
+    en: "Klankavontuur is now open at www.klankavontuur.co.za. From {date}, R169 a month is charged.",
+  },
   subSecure: {
     af: "Jy betaal op {provider} se veilige bladsy. Jou kaart word elke maand outomaties gedebiteer. Ons sien of bewaar nooit jou kaartbesonderhede nie. Kanselleer enige tyd.",
     en: "You pay on {provider}'s secure page. Your card is charged automatically every month. We never see or keep your card details. Cancel any time.",

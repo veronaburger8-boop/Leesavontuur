@@ -4,7 +4,10 @@ import { redirect } from "next/navigation";
 import type { KlankSessionResult } from "@/components/klank/engine";
 import { getSession, requireParent } from "@/lib/auth";
 import { klankSessions, maxKlankLevel, pctsAt } from "@/lib/klank/children";
-import { klankHref } from "@/lib/klank/load";
+import { klankHref, klankUrl } from "@/lib/klank/load";
+import { stopCardPayments } from "@/lib/card-provider";
+import { moveToBundle, startCardCheckout } from "@/lib/checkout";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 const UUID = /^[0-9a-f-]{36}$/;
 const lang = (v: unknown) => (v === "en" ? "en" : v === "af" ? "af" : null);
@@ -76,4 +79,32 @@ export async function addKlankChild(formData: FormData) {
   if (name.length < 1 || name.length > 40) redirect(`${href}?error=name#add`);
   const { error } = await supabase.rpc("create_learner", { p_name: name, p_grade: null, p_level_af: 1, p_level_en: 1 });
   redirect(error ? `${href}?error=${/learner_limit/.test(error.message) ? "limit" : "1"}#add` : `${href}?added=1`);
+}
+
+/** Starts paying for Klankavontuur (R99) or both products (R169), through Paystack. */
+export async function beginKlankCheckout(formData: FormData) {
+  const { user, href } = await parentPage();
+  const product = formData.get("product") === "bundle" ? "bundle" : "klank";
+  const result = await startCardCheckout(user, product, `${await klankUrl("/ouers")}?paid=1`);
+  if ("url" in result) redirect(result.url);
+  redirect(result.error === "paid" ? href : `${href}?error=${result.error === "card_off" ? "card" : "1"}#pay`);
+}
+
+/** A family paying R99 for Leesavontuur adds Klankavontuur (or the other way round): open now, R169 from the next payment date. */
+export async function moveToBothProducts() {
+  const { user, href } = await parentPage();
+  const start = await moveToBundle(user.id);
+  redirect(start ? `${href}?bundle=${encodeURIComponent(start.slice(0, 10))}#pay` : `${href}?error=1#pay`);
+}
+
+/** Cancels the card subscription (no more charges); access lasts until the end of the paid month. */
+export async function cancelKlankSubscription(formData: FormData) {
+  const { user, href } = await parentPage();
+  if (formData.get("confirm") !== "yes") redirect(`${href}#pay`);
+  if (!(await stopCardPayments(user.id))) redirect(`${href}?error=cancel#pay`);
+  await createAdminClient()
+    .from("subscriptions")
+    .update({ status: "cancelled", cancelled_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+    .eq("parent_id", user.id);
+  redirect(`${href}?cancelled=1#pay`);
 }

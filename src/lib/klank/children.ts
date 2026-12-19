@@ -85,3 +85,17 @@ export const pctsAt = (sessions: KlankSessionRow[], lang: KlankLang, level: numb
     .filter((s) => s.language === lang && s.level === level)
     .map((s) => s.pct)
     .reverse();
+
+/** May this child play now, and is it the free session? (The database decides; only for the caller's own child.) */
+export async function klankMayPlay(supabase: SupabaseClient, learnerId: string): Promise<{ may_play: boolean; has_access: boolean; trial: boolean }> {
+  const { data, error } = await supabase.rpc("klank_may_play", { p_learner_id: learnerId }).single<{ may_play: boolean; has_access: boolean; trial: boolean }>();
+  if (error || !data) return { may_play: false, has_access: false, trial: false };
+  return data;
+}
+
+/** True when this account may use Klankavontuur at all: staff always; parents once the owner has opened it. */
+export async function klankOpenFor(supabase: SupabaseClient, staff: boolean): Promise<boolean> {
+  if (staff) return true;
+  const { data } = await supabase.rpc("my_access").single<{ klank_open: boolean }>();
+  return Boolean(data?.klank_open);
+}

@@ -5,7 +5,7 @@ import { dueDate, eftReference } from "@/lib/paid-until";
 import { cardProvider } from "@/lib/card-provider";
 import { PRICE_RAND } from "@/lib/payfast";
 import { getMyAccess, getPaymentOptions } from "@/lib/subscription";
-import { beginCheckout, cancelSubscription } from "./actions";
+import { addKlankavontuur, beginCheckout, cancelSubscription } from "./actions";
 import { paidUp, subscriptionStatus } from "./status";
 
 export const metadata = { title: "Subscription" };
@@ -26,16 +26,49 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/par
   const showEft = !options.card && access.billing_on && !access.pilot && !(access.card && access.status === "active");
   const reference = eftReference(user.id);
   const provider = cardProvider();
+  // Klankavontuur (and both together) only through Paystack, once the owner has opened Klankavontuur.
+  const offerBundle = access.klank_open && provider.name === "Paystack";
+  const canAddKlank = offerBundle && access.paystack && access.status === "active" && isPaidUp && access.product === "lees";
+  // A family paying for Klankavontuur only can add Leesavontuur the same way.
+  const canAddLees = provider.name === "Paystack" && access.paystack && access.status === "active" && isPaidUp && access.product === "klank";
+  const productName = access.product === "bundle" ? t("productBundle") : access.product === "klank" ? t("productKlank") : t("productLees");
 
   return (
     <main>
       <section className="panel">
         <h1>{t("subscription")}</h1>
-        <Message kind="ok">{sp.paid ? t("subThanks") : sp.cancelled ? t("subCancelled") : null}</Message>
+        <Message kind="ok">
+          {sp.paid ? t("subThanks") : sp.cancelled ? t("subCancelled") : typeof sp.bundle === "string" ? t("bundleDone", { date: date(new Date(sp.bundle)) }) : null}
+        </Message>
         <Message kind="info">{sp.stopped ? t("subStopped") : null}</Message>
         <Message kind="error">{sp.error === "cancel" ? t("subCancelFailed") : sp.error ? t("somethingWrong") : null}</Message>
         <p className="lead">{status}</p>
+        {access.product && access.status !== "none" && !access.pilot && <p>{t("subProduct", { product: productName })}</p>}
       </section>
+
+      {canAddLees && (
+        <section className="panel">
+          <form action={addKlankavontuur}>
+            <p>{t("addLeesNote")}</p>
+            <button className="primary" type="submit">
+              {t("addLeesButton")}
+            </button>
+          </form>
+        </section>
+      )}
+
+      {canAddKlank && (
+        <section className="panel">
+          <h2>{t("bundleTitle")}</h2>
+          <p>{t("bundleIntro")}</p>
+          <form action={addKlankavontuur}>
+            <p className="sub">{t("addKlankNote")}</p>
+            <button className="primary" type="submit">
+              {t("addKlankButton")}
+            </button>
+          </form>
+        </section>
+      )}
 
       {showEft && (
         <section className="panel">
@@ -78,9 +111,24 @@ export default async function SubscriptionPage({ searchParams }: PageProps<"/par
           {!provider.live && <p className="message info">{t("subPractice", { provider: provider.name })}</p>}
           <form action={beginCheckout}>
             <p className="sub">{t("subSecure", { provider: provider.name })}</p>
-            <button className="primary big" type="submit">
-              {t("subscribeButton")}
-            </button>
+            {offerBundle ? (
+              <>
+                <p>{t("subChoose")}</p>
+                <div className="row">
+                  <button className="primary big" type="submit" name="product" value="lees">
+                    {t("subscribeLees")}
+                  </button>
+                  <button className="big" type="submit" name="product" value="bundle">
+                    {t("subscribeBundle")}
+                  </button>
+                </div>
+                <p className="sub">{t("bundleIntro")}</p>
+              </>
+            ) : (
+              <button className="primary big" type="submit" name="product" value="lees">
+                {t("subscribeButton")}
+              </button>
+            )}
           </form>
         </section>
       )}

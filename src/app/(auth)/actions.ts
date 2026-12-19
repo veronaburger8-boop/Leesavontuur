@@ -5,6 +5,15 @@ import { getLocale } from "@/lib/i18n";
 import { PRIVACY_VERSION, siteUrl } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/auth";
+import { headers } from "next/headers";
+import { isKlankHost } from "@/lib/klank/site";
+
+/** The address emails send the parent back to: Klankavontuur's own address when signing up there. */
+async function returnBase(): Promise<string> {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
+  return isKlankHost(host) ? `https://${host.split(":")[0]}` : siteUrl();
+}
 
 const str = (v: FormDataEntryValue | null) => (typeof v === "string" ? v.trim() : "");
 
@@ -23,12 +32,13 @@ export async function signUp(formData: FormData) {
   const password = String(formData.get("password") ?? "");
   if (formData.get("privacy") !== "yes") redirect("/signup?error=privacy");
   if (password.length < 8) redirect("/signup?error=password");
+  const next = safeNext(formData.get("next"), "/parent");
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: str(formData.get("email")),
     password,
     options: {
-      emailRedirectTo: `${await siteUrl()}/auth/confirm?next=/parent`,
+      emailRedirectTo: `${await returnBase()}/auth/confirm?next=${encodeURIComponent(next)}`,
       data: {
         display_name: str(formData.get("name")).slice(0, 80),
         locale: await getLocale(),
@@ -44,7 +54,7 @@ export async function signUp(formData: FormData) {
     redirect(`/signup?error=signup&detail=${encodeURIComponent(error.message)}`);
   }
   // When email confirmation is switched off the parent is signed in straight away.
-  if (data.session) redirect("/parent");
+  if (data.session) redirect(next);
   redirect("/signup?sent=1");
 }
 

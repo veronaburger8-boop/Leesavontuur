@@ -4,6 +4,7 @@ import { getSession, isStaff } from "@/lib/auth";
 import { getLocale } from "@/lib/i18n";
 import { klankHref } from "@/lib/klank/load";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { logOut } from "@/app/actions";
 
 /** True once the owner has opened Klankavontuur to parents (visitors can't read the setting themselves). */
 async function isKlankOpen(): Promise<boolean> {
@@ -24,6 +25,8 @@ const text = {
     play: "Speel",
     logIn: "Teken in",
     parents: "Vir ouers",
+    signedIn: "Jy is ingeteken as",
+    logOut: "Teken uit",
     lees: "Ken jou kind al die klanke? Gaan na Leesavontuur",
   },
   en: {
@@ -34,6 +37,8 @@ const text = {
     play: "Play",
     logIn: "Log in",
     parents: "For parents",
+    signedIn: "You are signed in as",
+    logOut: "Log out",
     lees: "Does your child already know the sounds? Go to Leesavontuur",
   },
 };
@@ -81,6 +86,16 @@ export default async function KlankHome() {
           <p style={{ marginTop: 24 }}>
             <a href="https://www.leesavontuur.co.za">{t.lees}</a>
           </p>
+          {session && (
+            <form action={logOut} style={{ marginTop: 16 }}>
+              <p className="sub" style={{ margin: "0 0 8px" }}>
+                {t.signedIn} {session.user.email}
+              </p>
+              <button className="small" type="submit">
+                {t.logOut}
+              </button>
+            </form>
+          )}
         </div>
       </main>
     </div>

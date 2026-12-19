@@ -27,7 +27,8 @@ export async function loadKlankPayload(supabase: SupabaseClient): Promise<KlankP
     pub<ListRow>("klank_sounds", "language, level, sound, sort"),
     pub<ListRow>("klank_sight_words", "language, level, word, sort"),
     pub<RoundRow>("klank_rounds", "language, level, game, kind, data, sort"),
-    pub<MediaRow>("klank_media", "kind, path, clip_id, version, uploaded_at"),
+    // Before the admin-tools migration has run, the upload columns don't exist yet: fall back to the files that came with the website.
+    Promise.resolve(pub<MediaRow>("klank_media", "kind, path, clip_id, version, uploaded_at")).catch(() => pub<MediaRow>("klank_media", "kind, path, clip_id")),
     supabase
       .from("klank_ui_text")
       .select("language, key, value")

@@ -71,8 +71,8 @@ const text = {
   savePassword: { af: "Stoor wagwoord", en: "Save password" },
   passwordSaved: { af: "Jou nuwe wagwoord is gestoor.", en: "Your new password has been saved." },
   linkExpired: {
-    af: "Die skakel het verval of is reeds gebruik. Vra asseblief 'n nuwe een.",
-    en: "The link has expired or was already used. Please ask for a new one.",
+    af: "Die skakel het nie gewerk nie (dalk is dit op 'n ander toestel of blaaier oopgemaak, of reeds gebruik). As jy jou e-pos bevestig het, is dit waarskynlik reeds bevestig: teken net hieronder in met jou e-pos en wagwoord.",
+    en: "The link didn't work (it may have been opened on another device or browser, or already used). If you were confirming your email, it is probably confirmed already: just log in below with your email and password.",
   },
   somethingWrong: { af: "Iets het skeefgeloop. Probeer asseblief weer.", en: "Something went wrong. Please try again." },
 

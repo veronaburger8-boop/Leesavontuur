@@ -84,15 +84,18 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
 
   /* ---------- drag helper (drag or tap) ---------- */
   function draggable(el,{onDrop,onTap}){
-    let st=null,moved=false;
-    el.addEventListener('pointerdown',e=>{if(el.dataset.lock)return;st={x:e.clientX,y:e.clientY};moved=false;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+    let st=null,moved=false,raf=0;
+    const place=()=>{if(st)el.style.transform=`translate(${st.cx-st.x}px,${st.cy-st.y+scrollY-st.sy}px)`};
+    const edge=()=>{raf=0;if(!st||!moved)return;const m=70,h=innerHeight;const v=st.cy<m?-(m-st.cy)/5:st.cy>h-m?(st.cy-(h-m))/5:0;
+      if(v){const y=scrollY;scrollBy(0,v);if(scrollY!==y)place();raf=requestAnimationFrame(edge)}};
+    el.addEventListener('pointerdown',e=>{if(el.dataset.lock)return;st={x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,sy:scrollY};moved=false;try{el.setPointerCapture(e.pointerId)}catch(_){}});
     el.addEventListener('pointermove',e=>{
-      if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+      if(!st)return;st.cx=e.clientX;st.cy=e.clientY;const dx=e.clientX-st.x,dy=e.clientY-st.y;
       if(!moved&&Math.hypot(dx,dy)>8){moved=true;el.classList.add('dragging');root.classList.add('isdrag')}
-      if(moved)el.style.transform=`translate(${dx}px,${dy}px)`;
+      if(moved){place();if(!raf)raf=requestAnimationFrame(edge)}
     });
     const end=e=>{
-      if(!st)return;st=null;el.classList.remove('dragging');root.classList.remove('isdrag');el.style.transform='';
+      if(!st)return;st=null;cancelAnimationFrame(raf);raf=0;el.classList.remove('dragging');root.classList.remove('isdrag');el.style.transform='';
       if(moved){el.style.visibility='hidden';const tg=document.elementFromPoint(e.clientX,e.clientY);el.style.visibility='';onDrop&&onDrop(tg)}
       else onTap&&onTap();
     };
@@ -157,6 +160,7 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
     };
     $('.speak').onclick=()=>ctx.onSpeak?ctx.onSpeak():say(spoken);
     g.run(ctx);
+    if(innerHeight<800)try{$('#main .panel').scrollIntoView({block:'start'})}catch(_){}
   }
   function shakeEl(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
 

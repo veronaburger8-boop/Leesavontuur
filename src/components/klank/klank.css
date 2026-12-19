@@ -294,7 +294,14 @@
 .klank-app .engine{font-size:56px}
 .klank-app .lb{font-size:48px;min-width:64px}
 .klank-app .choice{width:100px;height:100px;font-size:52px}
-.klank-app .instr p{font-size:20px}}
+.klank-app .instr p{font-size:20px}
+.klank-app .wagon::before,.klank-app .wagon::after{width:16px;height:16px;bottom:-11px}
+.klank-app .wagon::before{left:6px}
+.klank-app .wagon::after{right:6px}
+.klank-app .ghead{gap:8px}
+.klank-app .ghead h2{font-size:22px}
+.klank-app .instr{margin:10px 0;padding:8px 10px}
+.klank-app .speak{width:44px;height:44px;font-size:20px}}
 
 /* Additions for the website (not in the prototype): links that look like buttons, the child picker and the parent page. */
 .klank-app a{color:var(--leaf)}

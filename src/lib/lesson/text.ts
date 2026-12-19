@@ -5,7 +5,7 @@ import type { Language } from "@/lib/content/types";
 import type { Band } from "./logic";
 
 export const STEP_NAMES: Record<Language, string[]> = {
-  af: ["Woordkaarte", "Oogoefening", "Getimede lees", "Begrip", "Woordherkenning", "Grammatika", "Woordeskat"],
+  af: ["Woordkaarte", "Oogoefening", "Spoedlees", "Begrip", "Woordherkenning", "Grammatika", "Woordeskat"],
   en: ["Word cards", "Eye exercise", "Timed reading", "Comprehension", "Word recognition", "Grammar", "Vocabulary"],
 };
 

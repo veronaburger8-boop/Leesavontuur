@@ -45,7 +45,7 @@ const af = {
   howTitle: "Hoe werk dit?",
   steps: [
     { title: "Skep 'n rekening", text: "Voeg jou kind by (net 'n voornaam is nodig) en kies 'n vlak, of laat 'n kort plasingstoets die vlak kies." },
-    { title: "'n Kort les elke dag", text: "Woordkaarte, 'n oogoefening, getimede lees en vrae. Jou kind werk alleen of saam met jou." },
+    { title: "'n Kort les elke dag", text: "Woordkaarte, 'n oogoefening, spoedlees en vrae. Jou kind werk alleen of saam met jou." },
     { title: "Sien die vordering", text: "Jou verslae wys leesspoed en punte vir elke les. Jy besluit wanneer jou kind 'n vlak opskuif." },
   ],
 
@@ -60,8 +60,8 @@ const af = {
     {
       shot: "reading",
       title: "Elke les in sewe stappe",
-      text: "Woordkaarte, 'n oogoefening, getimede lees, begripsvrae, woordherkenning, grammatika en woordeskat – in groot, rustige letters.",
-      alt: "Die getimede lees-stap van 'n les, met die leesstuk in groot letters.",
+      text: "Woordkaarte, 'n oogoefening, spoedlees, begripsvrae, woordherkenning, grammatika en woordeskat – in groot, rustige letters.",
+      alt: "Die spoedlees-stap van 'n les, met die leesstuk in groot letters.",
     },
     {
       shot: "galgie",

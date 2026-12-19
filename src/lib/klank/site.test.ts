@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isKlankHost, klankRewrite } from "./site";
+import { isKlankHost, klankRedirect, klankRewrite } from "./site";
 
 describe("Klankavontuur's own address", () => {
   it("recognises its address", () => {
@@ -16,5 +16,12 @@ describe("Klankavontuur's own address", () => {
     expect(klankRewrite("/auth/confirm")).toBeNull();
     expect(klankRewrite("/privacy")).toBeNull();
     expect(klankRewrite("/ka/manifest.webmanifest")).toBeNull();
+  });
+
+  it("sends the Leesavontuur parent area to Klankavontuur's parent page", () => {
+    expect(klankRedirect("/parent")).toBe("/ouers");
+    expect(klankRedirect("/parent/subscription")).toBe("/ouers");
+    expect(klankRedirect("/parents")).toBeNull();
+    expect(klankRedirect("/speel")).toBeNull();
   });
 });

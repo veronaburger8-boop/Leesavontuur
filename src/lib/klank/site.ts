@@ -16,3 +16,11 @@ export function klankRewrite(path: string): string | null {
   if (SHARED.some((p) => path === p || path.startsWith(p + "/"))) return null;
   return path === "/" ? "/ka" : `/ka${path}`;
 }
+
+/**
+ * Leesavontuur's parent area has no page on Klankavontuur's address; signing in
+ * sends parents to "/parent" by default, so show them Klankavontuur's parent page.
+ */
+export function klankRedirect(path: string): string | null {
+  return path === "/parent" || path.startsWith("/parent/") ? "/ouers" : null;
+}

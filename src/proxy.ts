@@ -1,12 +1,19 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { CHILD_COOKIE, isChildPath, isParentPath } from "@/lib/child-mode";
-import { isKlankHost, klankRewrite } from "@/lib/klank/site";
+import { isKlankHost, klankRedirect, klankRewrite } from "@/lib/klank/site";
 import { updateSession } from "@/lib/supabase/proxy";
 
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
   // Klankavontuur has its own address and look: its pages live under /ka.
   const klankHost = isKlankHost(request.headers.get("host"));
+  const moved = klankHost ? klankRedirect(path) : null;
+  if (moved) {
+    const url = request.nextUrl.clone();
+    url.pathname = moved;
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
   const klankPath = klankHost ? klankRewrite(path) : null;
   request.headers.set("x-site", klankHost || path === "/ka" || path.startsWith("/ka/") ? "klank" : "lees");
 

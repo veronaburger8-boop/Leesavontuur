@@ -2405,3 +2405,36 @@ body {
   color: var(--leaf);
   text-decoration: none;
 }
+
+/* Admin: Klankavontuur word lists, recordings and pictures. */
+.klank-admin td {
+  vertical-align: top;
+}
+.klank-admin form {
+  margin-top: 6px;
+}
+.klank-admin input[type="file"] {
+  max-width: 220px;
+  font-size: 14px;
+}
+.klank-admin audio {
+  display: block;
+  width: 220px;
+  height: 36px;
+}
+.klank-admin img {
+  border-radius: 10px;
+  background: var(--paper);
+}
+.klank-word {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.klank-word input {
+  width: 130px;
+}
+.panel .hint {
+  color: var(--muted);
+  font-size: 15px;
+}

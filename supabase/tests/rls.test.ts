@@ -583,6 +583,35 @@ describe.skipIf(!url)("database access rules", () => {
     }
   });
 
+  it("keeps Klankavontuur's unknown words for staff only, with nothing about the child; uploads replace a file with a new version", async () => {
+    const rows = (who: string, sql: string) => as(who, async (q) => (await q(sql)).rows);
+    // A family's device adds words (cleaned up, duplicates and non-words left out); a word seen again counts up.
+    await as(ids.parentA, (q) => q("select public.record_klank_unknown('af', 1::smallint, array['Sok', 'sok', 'x', '<b>', 'baie'])"), true);
+    await as(ids.parentB, (q) => q("select public.record_klank_unknown('af', 1::smallint, array['sok'])"), true);
+    const list = (await db.query("select word, times, status from public.klank_unknown_words order by word")).rows;
+    expect(list).toEqual([
+      { word: "baie", times: 1, status: "new" },
+      { word: "sok", times: 2, status: "new" },
+    ]);
+    // Only the word, language, level and dates are kept.
+    const cols = (await db.query("select column_name from information_schema.columns where table_name = 'klank_unknown_words' order by column_name")).rows.map((r) => r.column_name);
+    expect(cols).toEqual(["first_seen", "language", "last_seen", "level", "status", "times", "word"]);
+    // Parents can't read, add or change the list directly; visitors can't use the function; staff manage it.
+    expect(await rows(ids.parentA, "select * from public.klank_unknown_words")).toHaveLength(0);
+    await expect(as(ids.parentA, (q) => q("insert into public.klank_unknown_words (language, level, word) values ('af', 1, 'zz')"))).rejects.toThrow(/permission denied/);
+    await expect(as(null, (q) => q("select public.record_klank_unknown('af', 1::smallint, array['kat'])"))).rejects.toThrow(/permission denied/);
+    expect(await rows(ids.admin, "select * from public.klank_unknown_words")).toHaveLength(2);
+    expect(await as(ids.admin, async (q) => (await q("update public.klank_unknown_words set status = 'ignored' where word = 'baie'")).rowCount, true)).toBe(1);
+    // An upload must be complete (file, type and time together); parents can't upload.
+    await expect(db.query("update public.klank_media set data = 'AAAA' where path = (select min(path) from public.klank_media)")).rejects.toThrow(/klank_media_upload_complete/);
+    const path = (await db.query("select min(path) as p from public.klank_media where kind = 'image'")).rows[0].p;
+    expect(await as(ids.parentA, async (q) => (await q("update public.klank_media set data = 'AAAA', mime = 'image/webp', uploaded_at = now() where path = $1", [path])).rowCount, true)).toBe(0);
+    expect(
+      await as(ids.admin, async (q) => (await q("update public.klank_media set data = 'AAAA', mime = 'image/webp', uploaded_at = now(), version = version + 1 where path = $1", [path])).rowCount, true),
+    ).toBe(1);
+    expect((await db.query("select version from public.klank_media where path = $1", [path])).rows[0].version).toBe(2);
+  });
+
   it("deletes a family's children when the account is deleted", async () => {
     await db.query("delete from auth.users where id = $1", [ids.parentA]);
     const { rows } = await db.query("select count(*)::int as n from public.learners where parent_id = $1", [ids.parentA]);

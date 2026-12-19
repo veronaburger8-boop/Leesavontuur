@@ -44,6 +44,9 @@ export interface MediaRow {
   kind: "audio" | "image";
   path: string;
   clip_id: string | null;
+  /** Set for recordings and pictures uploaded in the admin area (kept in the database). */
+  version?: number;
+  uploaded_at?: string | null;
 }
 
 /** [word, "[picture]", chunks], as the prototype's word pool. */
@@ -71,7 +74,12 @@ export interface KlankPayload {
   /** Recording ids that exist (e.g. af-wrd-kat), and picture file names. */
   clips: string[];
   images: string[];
+  /** Uploaded replacements: recording id or picture name → its address (with a version, so phones fetch a new upload). */
+  files: Record<string, string>;
 }
+
+/** Where an uploaded recording or picture is served from. */
+export const uploadedPath = (path: string, version: number) => `/api/klank-media/${path}?v=${version}`;
 
 const LANGS: KlankLang[] = ["af", "en"];
 const perLang = <T>(make: () => T): PerLang<T> => ({ af: make(), en: make() });
@@ -108,6 +116,11 @@ export function buildPayload(rows: {
     gaps: perLang(() => []),
     clips: rows.media.filter((m) => m.kind === "audio" && m.clip_id).map((m) => m.clip_id!),
     images: rows.media.filter((m) => m.kind === "image").map((m) => m.path.replace(/^images\//, "")),
+    files: Object.fromEntries(
+      rows.media
+        .filter((m) => m.uploaded_at)
+        .map((m) => [m.kind === "audio" ? m.clip_id! : m.path.replace(/^images\//, ""), uploadedPath(m.path, m.version ?? 1)]),
+    ),
   };
   for (const u of rows.ui) p.ui[u.language][u.key] = u.value;
   for (const w of [...rows.words].sort(bySort)) {

@@ -4,7 +4,7 @@ import "./klank.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { saveKlankSession } from "@/app/ka/actions";
+import { recordKlankUnknown, saveKlankSession } from "@/app/ka/actions";
 import type { KlankPayload } from "@/lib/klank/payload";
 import { type KlankOptions, mountKlank } from "./engine";
 
@@ -73,6 +73,8 @@ export function KlankPlayer({
           }, () => (tries > 1 ? new Promise((r) => setTimeout(r, 2000)).then(() => attempt(tries - 1)) : setSaveFailed(true)));
         saving = attempt(3);
       };
+      // Only the words, language and level are sent: nothing about the child.
+      opts.onUnknown = (l, level, words) => void recordKlankUnknown(l, level, words).catch(() => {});
       if (trial) {
         opts.sessionOnly = true;
         // After the free session's report: wait for the session to be saved, then show what comes next.

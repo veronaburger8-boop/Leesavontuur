@@ -27,7 +27,7 @@ export async function loadKlankPayload(supabase: SupabaseClient): Promise<KlankP
     pub<ListRow>("klank_sounds", "language, level, sound, sort"),
     pub<ListRow>("klank_sight_words", "language, level, word, sort"),
     pub<RoundRow>("klank_rounds", "language, level, game, kind, data, sort"),
-    pub<MediaRow>("klank_media", "kind, path, clip_id"),
+    pub<MediaRow>("klank_media", "kind, path, clip_id, version, uploaded_at"),
     supabase
       .from("klank_ui_text")
       .select("language, key, value")

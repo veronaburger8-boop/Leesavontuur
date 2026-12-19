@@ -36,6 +36,16 @@ export async function saveKlankSession(learnerId: string, result: KlankSessionRe
   return !error;
 }
 
+/** Words a child built in Beat the Clock that are not on the word list. Only the words are kept, nothing about the child. */
+export async function recordKlankUnknown(language: unknown, level: unknown, words: unknown): Promise<void> {
+  const session = await getSession();
+  const l = lang(language);
+  const lv = int(level, 1, 9);
+  if (!session || !l || !lv || !Array.isArray(words)) return;
+  const list = words.filter((w): w is string => typeof w === "string" && w.length <= 20).slice(0, 20);
+  if (list.length) await session.supabase.rpc("record_klank_unknown", { p_language: l, p_level: lv, p_words: list });
+}
+
 async function parentPage() {
   const href = await klankHref("/ouers");
   const session = await requireParent(href);

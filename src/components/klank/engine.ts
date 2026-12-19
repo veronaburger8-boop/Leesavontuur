@@ -40,6 +40,8 @@ export interface KlankOptions {
   sessionOnly?: boolean;
   /** After the free session's report: the child taps "Klaar". */
   onTrialDone?: () => void;
+  /** Words built in Beat the Clock that are not on the word list (for the owner to review). */
+  onUnknown?: (lang: "af" | "en", level: number, words: string[]) => void;
 }
 
 /** Starts the games inside `root` (which holds the header and main area). Returns a function that stops them. */
@@ -56,7 +58,8 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
   const praise=()=>{const g=t('good');return g[Math.floor(Math.random()*g.length)]};
 
   /* ---------- recordings (the owner's voice only; no computer voice) ---------- */
-  const CLIPS=Object.fromEntries(payload.clips.map(id=>[id,clipPath(id)]));
+  const FILES=payload.files||{};
+  const CLIPS=Object.fromEntries(payload.clips.map(id=>[id,FILES[id]||clipPath(id)]));
   function clipId(text){
     const L=S.lang;
     if(text.startsWith('§')){let x=text.slice(1);const ALIAS={ll:'l'};if(!CLIPS[`${L}-snd-${slug(x)}`]&&ALIAS[x])x=ALIAS[x];return CLIPS[`${L}-snd-${slug(x)}`]?`${L}-snd-${slug(x)}`:null}
@@ -107,7 +110,7 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
   /* ---------- content ---------- */
   const DATA=payload.data1;
   const D=k=>DATA[S.lang][k];
-  const PICS=Object.fromEntries(payload.images.map(n=>['['+n+']',imagePath(n)]));
+  const PICS=Object.fromEntries(payload.images.map(n=>['['+n+']',FILES[n]||imagePath(n)]));
   const P=str=>{let out=str;for(const [e,src] of Object.entries(PICS))out=out.split(e).join(`<img class="pimg" src="${src}" alt="" draggable="false">`);return out};
   const SIGHT=payload.sight1;
   const isSight=w=>{const x=w.toLowerCase().replace(/[.,!?]/g,'');return SIGHT[S.lang].includes(x)||(typeof SIGHT2!=='undefined'&&SIGHT2[S.lang].includes(x))};
@@ -446,7 +449,8 @@ export function mountKlank(root: HTMLElement, payload: KlankPayload, opts: Klank
       if(secs){timer=setInterval(()=>{if(!ctx.alive()){clearInterval(timer);return}left--;$('#tm').textContent=left;$('#tm').classList.toggle('low',left<=10);if(left<=0){clearInterval(timer);end()}},1000)}
       else $('#end').onclick=end;
       function end(){
-        over=true;const n=found.length;let nb=false;if(n>best){best=n;nb=true;try{localStorage.setItem(key,n)}catch(e){}}
+        over=true;if(unk.length&&opts.onUnknown)try{opts.onUnknown(S.lang,S.level,unk.slice())}catch(_){}
+        const n=found.length;let nb=false;if(n>best){best=n;nb=true;try{localStorage.setItem(key,n)}catch(e){}}
         const miss=list.filter(w=>!found.includes(w));
         ctx.fb('');ctx.area.innerHTML=`<div class="win"><div class="stars">⏱️</div><h3>${secs?t('timeUp'):t('well')}</h3><p>${fmt(t('built'),n)}${nb&&n?' '+t('newBest'):''}<br>${fmt(t('best'),best)}</p></div>
         <div class="wall">${found.map(w=>`<span>${w}</span>`).join('')}</div>

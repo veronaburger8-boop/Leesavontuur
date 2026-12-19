@@ -27,14 +27,15 @@ self.addEventListener("fetch", (event) => {
   // Klankavontuur recordings and pictures: from the device when kept, otherwise
   // fetched once and kept. (Recordings are asked for in parts by some browsers;
   // only whole answers are kept.)
-  if (event.request.method === "GET" && url.origin === self.location.origin && /^\/klank\/(audio|images|icons)\//.test(url.pathname)) {
+  if (event.request.method === "GET" && url.origin === self.location.origin && (/^\/klank\/(audio|images|icons)\//.test(url.pathname) || url.pathname.startsWith("/api/klank-media/"))) {
+    const key = url.pathname + url.search;
     event.respondWith(
       caches.open(KLANK_MEDIA).then(async (cache) => {
-        let whole = await cache.match(url.pathname);
+        let whole = await cache.match(key);
         if (!whole) {
-          const fresh = await fetch(url.pathname);
+          const fresh = await fetch(key);
           if (!fresh.ok || fresh.status !== 200) return fresh;
-          await cache.put(url.pathname, fresh.clone());
+          await cache.put(key, fresh.clone());
           whole = fresh;
         }
         return answerRange(event.request, whole);

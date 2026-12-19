@@ -33,6 +33,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
         <Link className="button small" href="/admin/articles">
           Articles
         </Link>
+        <Link className="button small" href="/admin/klank">
+          Klankavontuur
+        </Link>
         <Link className="button small" href="/admin/families">
           Families
         </Link>

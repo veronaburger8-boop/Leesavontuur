@@ -12,6 +12,7 @@ import { type Draft, draftToLesson, estimateCost } from "@/lib/content/draft-map
 import { type EditorForm, fromForm, makeId } from "@/lib/content/editor";
 import { checkItem } from "@/lib/content/parse-source";
 import { contentItemSchema, validateContentFile } from "@/lib/content/validate";
+import { NAME, renameDeep, renameInText } from "@/lib/content/rename";
 
 /** Settings that belong to the Families page (charging), not the general Settings page. */
 const BILLING_KEYS = ["billing_on", "free_lessons", "card_payments"];
@@ -465,4 +466,28 @@ export async function removePicture(formData: FormData) {
   }
   revalidatePath("/admin/pictures");
   redirect(`${back}&removed=1#${encodeURIComponent(lessonId)}`);
+}
+
+/** Changes a character's name in every draft lesson (never in published or in-review ones). */
+export async function renameInDrafts(formData: FormData) {
+  const { supabase } = await requireStaff();
+  const from = str(formData.get("from"));
+  const to = str(formData.get("to"));
+  const back = "/admin/draft";
+  if (!NAME.test(from) || !NAME.test(to) || from === to) redirect(`${back}?renameError=name#rename`);
+  const { data, error } = await supabase.from("content_items").select("id, title, data").eq("status", "draft");
+  if (error) redirect(`${back}?renameError=failed#rename`);
+  let drafts = 0;
+  let places = 0;
+  for (const item of data ?? []) {
+    const title = renameInText(item.title, from, to);
+    const body = renameDeep(item.data, from, to);
+    if (!title.count && !body.count) continue;
+    const { error: updateError } = await supabase.from("content_items").update({ title: title.text, data: body.value }).eq("id", item.id).eq("status", "draft");
+    if (updateError) redirect(`${back}?renameError=failed&done=${drafts}#rename`);
+    drafts++;
+    places += body.count + (body.count ? 0 : title.count);
+  }
+  revalidatePath("/admin");
+  redirect(`${back}?${new URLSearchParams({ renamed: from, to, drafts: String(drafts), places: String(places) })}#rename`);
 }

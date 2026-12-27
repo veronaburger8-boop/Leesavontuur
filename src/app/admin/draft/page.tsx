@@ -1,7 +1,8 @@
 import { requireStaff } from "@/lib/auth";
 import { aiConfigured } from "@/lib/content/draft";
 import { estimateCost } from "@/lib/content/draft-map";
-import { draftWithAI } from "../actions";
+import { draftWithAI, renameInDrafts } from "../actions";
+import { countName } from "@/lib/content/rename";
 import { DraftForm } from "./draft-form";
 
 export const metadata = { title: "Draft with AI" };
@@ -13,11 +14,16 @@ const when = (s: string) => new Date(s).toLocaleString("en-ZA", { dateStyle: "me
 
 export default async function DraftPage({ searchParams }: PageProps<"/admin/draft">) {
   const { supabase } = await requireStaff();
-  const [sp, { data: topics }, { data: runs }] = await Promise.all([
+  const [sp, { data: topics }, { data: runs }, { data: drafts }] = await Promise.all([
     searchParams,
     supabase.from("topics").select("key, name_en").order("sort_order"),
     supabase.from("draft_runs").select("id, created_at, language, level, topic, requested, saved, input_tokens, output_tokens, error").order("id", { ascending: false }).limit(10),
+    supabase.from("content_items").select("data").eq("status", "draft"),
   ]);
+  // Names the old writing guide suggested, and how many drafts still use them.
+  const oldNames = ["Sipho", "Lerato", "Aisha", "Thabo"]
+    .map((name) => ({ name, drafts: (drafts ?? []).filter((d) => countName(d.data, name) > 0).length }))
+    .filter((n) => n.drafts > 0);
   const configured = aiConfigured();
   return (
     <>
@@ -39,6 +45,46 @@ export default async function DraftPage({ searchParams }: PageProps<"/admin/draf
           configured={configured}
           defaults={{ topic: one(sp.topic), language: one(sp.language) === "en" ? "en" : "af", level: Number(one(sp.level)) || 1, count: Number(one(sp.count)) || 3 }}
         />
+      </section>
+      <section className="panel" id="rename">
+        <h2>Change a name in all drafts</h2>
+        <p className="sub">
+          Changes a character&apos;s name everywhere in every draft lesson: the title, passage, questions, answers and exercises. Published lessons are never
+          changed. Type the name exactly as it is written, with a capital letter.
+        </p>
+        {oldNames.length > 0 && (
+          <p>
+            Drafts that still use these names:{" "}
+            {oldNames.map((n, i) => (
+              <span key={n.name}>
+                {i > 0 && ", "}
+                <strong>{n.name}</strong> ({n.drafts})
+              </span>
+            ))}
+          </p>
+        )}
+        {sp.renamed && (
+          <p className="message ok">
+            {Number(sp.drafts) > 0
+              ? `Changed "${one(sp.renamed)}" to "${one(sp.to)}" in ${one(sp.drafts)} draft${sp.drafts === "1" ? "" : "s"} (${one(sp.places)} places).`
+              : `No draft uses the name "${one(sp.renamed)}" (check the capital letter and spelling).`}
+          </p>
+        )}
+        {sp.renameError && (
+          <p className="message error">{sp.renameError === "name" ? "Type two different names, using letters only." : "Something went wrong. Please try again."}</p>
+        )}
+        <form action={renameInDrafts} className="row">
+          <label>
+            Old name <input name="from" required maxLength={40} placeholder="Lerato" />
+          </label>
+          <label>
+            New name <input name="to" required maxLength={40} placeholder="Liezl" />
+          </label>
+          <button className="primary" type="submit">
+            Change in all drafts
+          </button>
+        </form>
+        <p className="sub">Tip: give each old name a different new name, and check a draft or two afterwards.</p>
       </section>
       {(runs ?? []).length > 0 && (
         <section className="panel">

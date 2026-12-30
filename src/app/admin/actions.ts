@@ -416,6 +416,17 @@ export async function importPictures(entries: PictureEntry[]): Promise<PictureRe
   const { supabase } = await requireStaff();
   const { entries: valid, problems } = parsePictureFile(entries);
   const results: PictureResult[] = problems.map((p) => ({ lessonId: "-", word: "-", ok: false, error: p }));
+  // A lesson whose id doesn't match (its title was changed later, for example with "Change a name") is found by its title.
+  const ids = [...new Set(valid.map((e) => e.lessonId))];
+  const { data: found } = await supabase.from("content_items").select("id").in("id", ids);
+  const known = new Set((found ?? []).map((r) => r.id));
+  const titles = [...new Set(valid.filter((e) => !known.has(e.lessonId) && e.lessonTitle).map((e) => e.lessonTitle!))];
+  if (titles.length) {
+    const { data: byTitle } = await supabase.from("content_items").select("id, title").eq("type", "lesson").in("title", titles);
+    const idOf = new Map<string, string>();
+    for (const r of byTitle ?? []) if (!idOf.has(r.title)) idOf.set(r.title, r.id);
+    for (const e of valid) if (!known.has(e.lessonId) && e.lessonTitle && idOf.has(e.lessonTitle)) e.lessonId = idOf.get(e.lessonTitle)!;
+  }
   // A few at a time, so the database isn't asked to change one lesson twice at once.
   const byLesson = new Map<string, PictureEntry[]>();
   for (const e of valid.slice(0, 200)) byLesson.set(e.lessonId, [...(byLesson.get(e.lessonId) ?? []), e]);

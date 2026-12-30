@@ -26,6 +26,8 @@ export interface PictureEntry {
   lessonId: string;
   word: string;
   url: string;
+  /** The lesson's title: used to find the lesson when its id doesn't match (for example after a name was changed). */
+  lessonTitle?: string;
 }
 
 /** Only pictures from the image generator's own address are fetched by the site. */
@@ -55,7 +57,7 @@ export function parsePictureFile(json: unknown): { entries: PictureEntry[]; prob
       problems.push(`Item ${i + 1} (${r.word}): the picture address is not allowed.`);
       return;
     }
-    entries.push({ lessonId: r.lessonId, word: r.word, url: r.url });
+    entries.push({ lessonId: r.lessonId, word: r.word, url: r.url, ...(typeof r.lessonTitle === "string" && r.lessonTitle ? { lessonTitle: r.lessonTitle.slice(0, 200) } : {}) });
   });
   return { entries, problems };
 }

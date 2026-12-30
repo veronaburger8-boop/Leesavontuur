@@ -468,14 +468,21 @@ export async function removePicture(formData: FormData) {
   redirect(`${back}&removed=1#${encodeURIComponent(lessonId)}`);
 }
 
-/** Changes a character's name in every draft lesson (never in published or in-review ones). */
+/**
+ * Changes a name or word in lessons: drafts only, or (when the admin ticks it)
+ * also lessons in review and published ones. Optionally only one language.
+ */
 export async function renameInDrafts(formData: FormData) {
   const { supabase } = await requireStaff();
   const from = str(formData.get("from"));
   const to = str(formData.get("to"));
+  const language = formData.get("language") === "af" ? "af" : formData.get("language") === "en" ? "en" : null;
+  const all = formData.get("published") === "yes";
   const back = "/admin/draft";
   if (!NAME.test(from) || !NAME.test(to) || from === to) redirect(`${back}?renameError=name#rename`);
-  const { data, error } = await supabase.from("content_items").select("id, title, data").eq("status", "draft");
+  let query = supabase.from("content_items").select("id, title, data, status").in("status", all ? ["draft", "in_review", "published"] : ["draft"]);
+  if (language) query = query.eq("language", language);
+  const { data, error } = await query;
   if (error) redirect(`${back}?renameError=failed#rename`);
   let drafts = 0;
   let places = 0;
@@ -483,11 +490,11 @@ export async function renameInDrafts(formData: FormData) {
     const title = renameInText(item.title, from, to);
     const body = renameDeep(item.data, from, to);
     if (!title.count && !body.count) continue;
-    const { error: updateError } = await supabase.from("content_items").update({ title: title.text, data: body.value }).eq("id", item.id).eq("status", "draft");
+    const { error: updateError } = await supabase.from("content_items").update({ title: title.text, data: body.value }).eq("id", item.id).eq("status", item.status);
     if (updateError) redirect(`${back}?renameError=failed&done=${drafts}#rename`);
     drafts++;
     places += body.count + (body.count ? 0 : title.count);
   }
   revalidatePath("/admin");
-  redirect(`${back}?${new URLSearchParams({ renamed: from, to, drafts: String(drafts), places: String(places) })}#rename`);
+  redirect(`${back}?${new URLSearchParams({ renamed: from, to, drafts: String(drafts), places: String(places), scope: all ? "all" : "drafts" })}#rename`);
 }

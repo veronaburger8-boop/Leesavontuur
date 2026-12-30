@@ -34,7 +34,7 @@ export const WRITING_GUIDE = `The "Draft passages" button sends this guide to Cl
 
 - 100% original writing. Never copy passages, characters, song lyrics or branded characters from books, films or other programs.
 - Use a South African setting, with places, animals, food and weather children recognise.
-- Characters have Afrikaans names, for example Karel, Anri, Ruan, Liezl, Jaco, Marike, Pieter, Elmarie, Wian, Lize, Johan, Annelien, Sarel, Hanna, Danie, Elsa, Riaan, Nadia, Gerrit, Sanet, Tiaan, Ilse, Wikus, Carla, Hendrik, Anika, Stefan, Retha, Bennie and Mia. English passages may also use names common in English-speaking South African homes (for example Emma, Liam, Jack, Chloe, Ben and Kate). Choose different names for each passage; don't keep using the same few.
+- Characters have Afrikaans names, for example Karel, Anri, Ruan, Liezl, Jaco, Marike, Pieter, Elmarie, Wian, Lize, Johan, Annelien, Sarel, Hanna, Danie, Elsa, Riaan, Nadia, Gerrit, Sanet, Tiaan, Ilse, Wikus, Carla, Hendrik, Anika, Stefan, Retha, Bennie and Mia. English passages may also use names common in English-speaking South African homes (for example Emma, Liam, Jack, Chloe, Ben and Kate), and English words for family members (Grandpa, Grandma, Mom, Dad), never Oupa or Ouma. Choose different names for each passage; don't keep using the same few.
 - Check every fact. When unsure, leave it out or phrase it carefully ("scientists believe…").
 - Handle sensitive topics (illness, death, danger) gently and briefly, and always model safe behaviour (for example asking a parent's permission, or telling an adult).
 - No passage repeats a topic already used at the same level and language.

@@ -47,10 +47,10 @@ export default async function DraftPage({ searchParams }: PageProps<"/admin/draf
         />
       </section>
       <section className="panel" id="rename">
-        <h2>Change a name in all drafts</h2>
+        <h2>Change a name in lessons</h2>
         <p className="sub">
-          Changes a character&apos;s name everywhere in every draft lesson: the title, passage, questions, answers and exercises. Published lessons are never
-          changed. Type the name exactly as it is written, with a capital letter.
+          Changes a name (or a word with a capital letter, like &quot;Oupa&quot;) everywhere in the lessons you choose: the title, passage, questions, answers
+          and exercises. Type it exactly as it is written, with a capital letter. Only whole words are changed.
         </p>
         {oldNames.length > 0 && (
           <p>
@@ -66,8 +66,8 @@ export default async function DraftPage({ searchParams }: PageProps<"/admin/draf
         {sp.renamed && (
           <p className="message ok">
             {Number(sp.drafts) > 0
-              ? `Changed "${one(sp.renamed)}" to "${one(sp.to)}" in ${one(sp.drafts)} draft${sp.drafts === "1" ? "" : "s"} (${one(sp.places)} places).`
-              : `No draft uses the name "${one(sp.renamed)}" (check the capital letter and spelling).`}
+              ? `Changed "${one(sp.renamed)}" to "${one(sp.to)}" in ${one(sp.drafts)} ${sp.scope === "all" ? "lesson" : "draft"}${sp.drafts === "1" ? "" : "s"} (${one(sp.places)} places).`
+              : `No lesson uses "${one(sp.renamed)}" (check the capital letter and spelling).`}
           </p>
         )}
         {sp.renameError && (
@@ -80,8 +80,20 @@ export default async function DraftPage({ searchParams }: PageProps<"/admin/draf
           <label>
             New name <input name="to" required maxLength={40} placeholder="Liezl" />
           </label>
+          <label>
+            Language{" "}
+            <select name="language" defaultValue="">
+              <option value="">Both</option>
+              <option value="af">Afrikaans only</option>
+              <option value="en">English only</option>
+            </select>
+          </label>
+          <label className="check">
+            <input type="checkbox" name="published" value="yes" />
+            <span>Also change published lessons and lessons in review (not only drafts)</span>
+          </label>
           <button className="primary" type="submit">
-            Change in all drafts
+            Change
           </button>
         </form>
         <p className="sub">Tip: give each old name a different new name, and check a draft or two afterwards.</p>

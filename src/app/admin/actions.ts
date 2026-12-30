@@ -435,6 +435,26 @@ export async function importPictures(entries: PictureEntry[]): Promise<PictureRe
       if (pick) e.lessonId = pick.id;
     }
   }
+  // Still unknown (no id or title that matches): find the Level 1–2 lesson whose word cards hold all the words of this group.
+  const groups = new Map<string, PictureEntry[]>();
+  for (const e of valid) if (!known.has(e.lessonId)) groups.set(e.lessonId, [...(groups.get(e.lessonId) ?? []), e]);
+  const stillUnknown = [...groups.values()].filter((g) => g.length >= 3);
+  if (stillUnknown.length) {
+    const { data: lessons } = await supabase.from("content_items").select("id, data").eq("type", "lesson").lte("level", 2).neq("status", "retired");
+    const norm = (w: string) => w.trim().toLowerCase();
+    for (const g of stillUnknown) {
+      const wanted = g.map((e) => norm(e.word));
+      const matches = (lessons ?? []).filter((l) => {
+        const cards = ((l.data as { wordCards?: { word: string; image?: string | null }[] }).wordCards ?? []);
+        return wanted.every((w) => cards.some((c) => norm(c.word) === w));
+      });
+      // Prefer a lesson where these cards still have no pictures (a lesson drafted twice has two matches).
+      const pick =
+        matches.find((l) => ((l.data as { wordCards?: { word: string; image?: string | null }[] }).wordCards ?? []).filter((c) => wanted.includes(norm(c.word))).every((c) => !c.image)) ??
+        (matches.length === 1 ? matches[0] : undefined);
+      if (pick) for (const e of g) e.lessonId = pick.id;
+    }
+  }
   // A few at a time, so the database isn't asked to change one lesson twice at once.
   const byLesson = new Map<string, PictureEntry[]>();
   for (const e of valid.slice(0, 200)) byLesson.set(e.lessonId, [...(byLesson.get(e.lessonId) ?? []), e]);

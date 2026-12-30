@@ -420,12 +420,20 @@ export async function importPictures(entries: PictureEntry[]): Promise<PictureRe
   const ids = [...new Set(valid.map((e) => e.lessonId))];
   const { data: found } = await supabase.from("content_items").select("id").in("id", ids);
   const known = new Set((found ?? []).map((r) => r.id));
-  const titles = [...new Set(valid.filter((e) => !known.has(e.lessonId) && e.lessonTitle).map((e) => e.lessonTitle!))];
+  const titles = [...new Set(valid.filter((e) => e.lessonTitle).map((e) => e.lessonTitle!))];
   if (titles.length) {
-    const { data: byTitle } = await supabase.from("content_items").select("id, title").eq("type", "lesson").in("title", titles);
-    const idOf = new Map<string, string>();
-    for (const r of byTitle ?? []) if (!idOf.has(r.title)) idOf.set(r.title, r.id);
-    for (const e of valid) if (!known.has(e.lessonId) && e.lessonTitle && idOf.has(e.lessonTitle)) e.lessonId = idOf.get(e.lessonTitle)!;
+    // Several lessons can share a title (a lesson drafted twice): choose one whose card for the word still has no picture.
+    const { data: byTitle } = await supabase.from("content_items").select("id, title, data").eq("type", "lesson").neq("status", "retired").in("title", titles);
+    const cardOf = (r: { data: { wordCards?: { word: string; image?: string | null }[] } }, word: string) =>
+      (r.data.wordCards ?? []).find((c) => c.word.trim().toLowerCase() === word.trim().toLowerCase());
+    for (const e of valid) {
+      if (!e.lessonTitle) continue;
+      const same = (byTitle ?? []).filter((r) => r.title === e.lessonTitle && cardOf(r, e.word));
+      const current = same.find((r) => r.id === e.lessonId);
+      if (current && !cardOf(current, e.word)?.image) continue;
+      const pick = same.find((r) => !cardOf(r, e.word)?.image) ?? (known.has(e.lessonId) ? undefined : same[0]);
+      if (pick) e.lessonId = pick.id;
+    }
   }
   // A few at a time, so the database isn't asked to change one lesson twice at once.
   const byLesson = new Map<string, PictureEntry[]>();
